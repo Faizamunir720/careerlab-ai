@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-white text-dark fw-bold py-3 fs-5">
+                    <i class="bi bi-envelope-paper me-2 text-primary"></i> Get in Touch
+                </div>
+                <div class="card-body p-4">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-muted text-uppercase ls-1">Full Name</label>
+                            <input type="text" class="form-control fw-bold" placeholder="e.g. Alex Morgan">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-muted text-uppercase ls-1">Email Address</label>
+                            <input type="email" class="form-control fw-bold" placeholder="alex@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-muted text-uppercase ls-1">Message</label>
+                            <textarea class="form-control" rows="5" placeholder="How can we help you today?"></textarea>
+                        </div>
+                        <button class="btn btn-primary w-100 fw-bold py-3 shadow transition-hover text-uppercase ls-1">
+                            <i class="bi bi-send-fill me-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

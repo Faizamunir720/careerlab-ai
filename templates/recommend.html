@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="fw-bold display-5 mb-3">Career Discovery</h1>
+            <p class="text-secondary lead">Don't know what to be? We rank careers into realistic tracks based on your
+                available skills and time.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Input Panel -->
+        <div class="col-lg-4">
+            <div class="card shadow-lg border-0 sticky-top rounded-4 overflow-hidden" style="top:90px;">
+                <div class="card-header bg-white text-dark fw-bold py-3 fs-5">
+                    <i class="bi bi-people me-2 text-primary"></i> Your Profile
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label
+                                class="form-label fw-bold small text-muted text-uppercase mb-3 ls-1">Constraints</label>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="small fw-bold mb-2">Max Years to Invest</label>
+                                    <div class="input-group">
+                                        <button type="button" class="btn btn-theme-control minus border-end-0 px-3"
+                                            onclick="updateInput('time', -0.5, 0.5)"><i
+                                                class="bi bi-dash-lg"></i></button>
+                                        <input type="number" id="input-time" name="time"
+                                            class="form-control text-center fw-bold border-start-0 border-end-0"
+                                            value="2.0" step="0.5" readonly style="max-width: 80px;">
+                                        <button type="button" class="btn btn-theme-control border-start-0 px-3"
+                                            onclick="updateInput('time', 0.5)"><i class="bi bi-plus-lg"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="small fw-bold mb-2">Minimum Salary Target</label>
+                                    <select name="finance" class="form-select fw-bold">
+                                        <option value="Medium">Medium ($60k - $90k)</option>
+                                        <option value="High">High ($100k+)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-0">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <label class="form-label fw-bold small text-muted text-uppercase m-0 ls-1">Skill
+                                    Proficiency</label>
+                                <span class="badge bg-light text-secondary border">Check possessed</span>
+                            </div>
+
+                            <div class="d-flex flex-column gap-2 pe-2"
+                                style="max-height: 400px; overflow-y: auto; overflow-x: hidden;" id="skill-list">
+                                {% for skill in all_skills %}
+                                <div class="form-check p-2 border rounded-3 bg-light ps-5 position-relative">
+                                    <input
+                                        class="form-check-input position-absolute top-50 start-0 translate-middle-y ms-3"
+                                        type="checkbox" name="skill_{{ skill }}" value="1" id="chk_{{loop.index}}">
+                                    <label class="form-check-label fw-bold small text-dark stretched-link"
+                                        for="chk_{{loop.index}}">
+                                        {{ skill }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="btn btn-primary w-100 py-3 fw-bold mt-4 shadow-sm text-uppercase ls-1">
+                            <i class="bi bi-search me-2"></i> Find Matches
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Results Panel -->
+        <div class="col-lg-8">
+            {% if result %}
+
+            <!-- IMMEDIATE MATCHES -->
+            <div class="mb-5">
+                <h4 class="fw-bold text-success mb-3"><i class="bi bi-check-circle-fill me-2"></i>Immediate Matches</h4>
+                <p class="text-muted small mb-3">High skill overlap (>60%). You could be job-ready within your
+                    timeframe.</p>
+
+                {% if result.Immediate %}
+                <div class="row g-3">
+                    {% for c in result.Immediate %}
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm border-start border-4 border-success">
+                            <div class="card-body">
+                                <h5 class="fw-bold mb-1">{{ c.name }}</h5>
+                                <div class="mb-2">
+                                    <span class="badge bg-success-subtle text-success">{{ c.score }}% Match</span>
+                                    <span class="badge bg-light text-muted border">{{ c.time }} Yrs</span>
+                                </div>
+                                <p class="small text-muted mb-2">{{ c.reason }}</p>
+                                <div class="fw-bold small mb-3 text-dark">${{ '{:,}'.format(c.salary) }}</div>
+                                <a href="/planner?career={{ c.name }}" class="btn btn-sm btn-outline-success w-100">View
+                                    Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-light border text-center text-muted">No immediate matches found. Try selecting
+                    more skills.</div>
+                {% endif %}
+            </div>
+
+            <!-- STRETCH GOALS -->
+            <div class="mb-5">
+                <h4 class="fw-bold text-primary mb-3"><i class="bi bi-trophy-fill me-2"></i>Stretch Goals</h4>
+                <p class="text-muted small mb-3">High value roles. Harder to reach, but potentially worth the extra
+                    effort.</p>
+
+                {% if result.Stretch %}
+                <div class="row g-3">
+                    {% for c in result.Stretch %}
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm border-start border-4 border-primary">
+                            <div class="card-body">
+                                <h5 class="fw-bold mb-1">{{ c.name }}</h5>
+                                <div class="mb-2">
+                                    <span class="badge bg-primary-subtle text-primary">{{ c.score }}% Match</span>
+                                    <span class="badge bg-light text-muted border">{{ c.time }} Yrs</span>
+                                </div>
+                                <p class="small text-muted mb-2">{{ c.reason }}</p>
+                                <div class="fw-bold small mb-3 text-dark">${{ '{:,}'.format(c.salary) }}</div>
+                                <a href="/planner?career={{ c.name }}" class="btn btn-sm btn-outline-primary w-100">View
+                                    Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-light border text-center text-muted">No stretch goals found fitting your
+                    constraints.</div>
+                {% endif %}
+            </div>
+
+            <!-- SAFE BETS -->
+            <div class="mb-5">
+                <h4 class="fw-bold text-secondary mb-3"><i class="bi bi-shield-fill me-2"></i>Safe Bets</h4>
+                <p class="text-muted small mb-3">Roles with high stability or overlap, acting as secure fallback
+                    options.</p>
+
+                {% if result.Safe %}
+                <div class="row g-3">
+                    {% for c in result.Safe %}
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm border-start border-4 border-secondary">
+                            <div class="card-body">
+                                <h5 class="fw-bold mb-1">{{ c.name }}</h5>
+                                <div class="mb-2">
+                                    <span class="badge bg-secondary-subtle text-secondary">{{ c.score }}% Match</span>
+                                    <span class="badge bg-light text-muted border">{{ c.time }} Yrs</span>
+                                </div>
+                                <p class="small text-muted mb-2">{{ c.reason }}</p>
+                                <div class="fw-bold small mb-3 text-dark">${{ '{:,}'.format(c.salary) }}</div>
+                                <a href="/planner?career={{ c.name }}"
+                                    class="btn btn-sm btn-outline-secondary w-100">View Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-light border text-center text-muted">No safe bets found.</div>
+                {% endif %}
+            </div>
+
+            {% else %}
+            <div class="text-center py-5 rounded-4 bg-white border border-dashed">
+                <i class="bi bi-search display-3 text-muted mb-3 opacity-25"></i>
+                <h4 class="text-muted fw-bold">Awaiting Input</h4>
+                <p class="text-secondary">Select your key skills on the left to discover your optimal career tracks.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

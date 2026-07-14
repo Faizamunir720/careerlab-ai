@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* SCOPED THEME (Matching Index.html) */
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #020617 !important;
+        /* Deep Navy Blue */
+        background-image: linear-gradient(to bottom, #020617, #0f172a);
+        color: #f8fafc;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Override base container width */
+    .container-fluid {
+        padding: 0;
+    }
+
+    .about-hero {
+        padding: 100px 20px 60px;
+        text-align: center;
+        background: radial-gradient(circle at 50% 10%, rgba(0, 114, 255, 0.15) 0%, rgba(0, 0, 0, 0) 60%);
+    }
+
+    .gradient-text {
+        background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+        background: rgba(30, 41, 59, 0.5);
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        transition: transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(0, 114, 255, 0.3);
+    }
+
+    .tech-icon {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="about-hero">
+    <h1 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; color: white;">
+        About CAREERLAB<span class="gradient-text">.AI</span>
+    </h1>
+    <p style="font-size: 1.2rem; color: #cbd5e1; max-width: 700px; margin: 0 auto; line-height: 1.6;">
+        We believe career planning shouldn't be guesswork. It should be <strong
+            style="color: white;">engineering</strong>.
+    </p>
+</div>
+
+<div class="container py-5">
+
+    <!-- Mission Section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; color: white;">Our Mission</h2>
+            <div class="glass-card">
+                <p style="color: #cbd5e1; font-size: 1.1rem; line-height: 1.8; margin: 0;">
+                    To democratize access to high-precision career guidance using advanced Artificial Intelligence.
+                    <br><br>
+                    Traditional career counseling is subjective and often outdated.
+                    CAREERLAB-AI uses <strong>live market data</strong>, <strong>symbolic reasoning</strong> (Prolog),
+                    and <strong>optimization algorithms</strong> to generate
+                    paths that are mathematically sound and practically achievable.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <!-- Decorative Visual -->
+            <div
+                style="background: rgba(15, 23, 42, 0.6); padding: 40px; border-radius: 20px; border: 1px solid rgba(148, 163, 184, 0.1); text-align: center;">
+                <div
+                    style="font-family: monospace; color: #00f2fe; text-align: left; padding: 20px; background: #020617; border-radius: 10px; font-size: 0.9rem;">
+                    > INITIALIZING MISSION...<br>
+                    > LOADING MARKET DATA... [100%]<br>
+                    > OPTIMIZING PATHWAYS...<br>
+                    > STATUS: DEMOCRATIZED.<br>
+                    <span style="color: #4ade80;">> CAREER_SUCCESS = TRUE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="mb-5">
+        <h2 style="text-align: center; font-size: 2.5rem; font-weight: 700; margin-bottom: 40px; color: white;">Powered
+            By Science</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card h-100 text-center">
+                    <div class="tech-icon"><i class="bi bi-cpu-fill"></i></div>
+                    <h4 style="color: white; font-weight: 600;">Prolog Engine</h4>
+                    <p style="color: #94a3b8; font-size: 0.95rem;">Handles complex rule-based reasoning for logic
+                        verification.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card h-100 text-center">
+                    <div class="tech-icon"><i class="bi bi-calendar-check-fill"></i></div>
+                    <h4 style="color: white; font-weight: 600;">CSP Solver</h4>
+                    <p style="color: #94a3b8; font-size: 0.95rem;">Manages prerequisite scheduling and time constraints.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card h-100 text-center">
+                    <div class="tech-icon"><i class="bi bi-diagram-3-fill"></i></div>
+                    <h4 style="color: white; font-weight: 600;">Genetic Algos</h4>
+                    <p style="color: #94a3b8; font-size: 0.95rem;">Optimizes multi-year roadmaps for efficiency.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card h-100 text-center">
+                    <div class="tech-icon"><i class="bi bi-server"></i></div>
+                    <h4 style="color: white; font-weight: 600;">Python Flask</h4>
+                    <p style="color: #94a3b8; font-size: 0.95rem;">Powers the seamless, reactive web experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Include Fonts (Poppins) from Google -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h5 class="text-uppercase text-secondary fw-bold small ls-2 mb-2">Smart Pivot Simulator</h5>
+            <h1 class="display-5 fw-bold text-dark mb-3">Career Transition Intelligence</h1>
+            <p class="text-secondary lead">Maximize your career capital. We identify parallel tracks where your existing
+                skills give you a head start.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-lg border-0 mb-4 rounded-4 overflow-hidden sticky-top"
+                style="top: 100px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-shuffle me-2 text-primary"></i> Pivot
+                        Configuration</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-muted text-uppercase mb-3 ls-1">Current
+                                Role</label>
+                            <div class="input-group shadow-sm rounded-3">
+                                <span class="input-group-text bg-white border-end-0"><i
+                                        class="bi bi-briefcase text-primary"></i></span>
+                                <select name="current_career" class="form-select border-start-0 text-dark fw-bold py-3"
+                                    required>
+                                    <option value="">Choose Current Field...</option>
+                                    {% for c in careers %}
+                                    <option value="{{ c }}" {% if current_career==c %}selected{% endif %}>{{ c }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label fw-bold small text-muted text-uppercase mb-3 ls-1">Years of
+                                Experience</label>
+                            <div class="input-group shadow-sm">
+                                <button type="button" class="btn btn-theme-control minus border-end-0 px-3"
+                                    onclick="updateInput('years', -1, 0, 10)"><i class="bi bi-dash-lg"></i></button>
+                                <input type="number" name="years"
+                                    class="form-control text-center fw-bold border-start-0 border-end-0 fs-5" value="5"
+                                    min="0" max="10" readonly>
+                                <button type="button" class="btn btn-theme-control border-start-0 px-3"
+                                    onclick="updateInput('years', 1, 0, 10)"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="btn btn-primary w-100 fw-bold py-3 shadow-lg hover-scale text-uppercase ls-1">
+                            <i class="bi bi-calculator-fill me-2"></i> Calculate Transitions
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            {% if result %}
+            <h4
+                class="mb-4 fw-bold text-secondary text-uppercase small ls-1 border-bottom border-primary border-2 pb-3">
+                <i class="bi bi-arrow-right-circle-fill me-2 text-primary"></i>Recommended Transitions
+            </h4>
+
+            {% for p in result %}
+            <div class="card mb-3 border-0 shadow-sm rounded-4 hover-scale" style="transition: all 0.3s ease;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h4 class="card-title fw-bold text-dark mb-1">{{ p.name }}</h4>
+                            <span
+                                class="badge {{ 'bg-success-subtle text-success' if p.risk_label == 'Low' else 'bg-danger-subtle text-danger' }} border border-opacity-25 rounded-pill px-2 small">
+                                {{ p.difficulty }}
+                            </span>
+                            {% if p.prolog_verified %}
+                            <span
+                                class="badge bg-info-subtle text-info border border-info border-opacity-25 rounded-pill px-2 small ms-1"
+                                title="Validated by Rules Engine">
+                                <i class="bi bi-patch-check-fill me-1"></i>Prolog Verified
+                            </span>
+                            {% endif %}
+                        </div>
+                        <span
+                            class="badge {{ 'bg-primary-subtle text-primary border border-primary' if p.score > 60 else 'bg-light text-muted border' }} fs-6 rounded-pill px-3">
+                            {{ p.score }}% Match
+                        </span>
+                    </div>
+
+                    <p class="small text-muted mb-3 fst-italic">{{ p.explanation | safe }}</p>
+
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="small text-muted mb-2 fw-bold text-uppercase ls-1">Transferable Skills</p>
+                            <div class="mb-3">
+                                {% for s in p.transferable %}
+                                <span
+                                    class="badge bg-primary-subtle text-primary border border-primary border-opacity-25 fw-normal p-2 me-1 mb-1">{{
+                                    s }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end border-start ps-4">
+                            <p class="small text-muted mb-1 text-uppercase fw-bold ls-1">Salary Delta</p>
+                            <span
+                                class="display-6 fw-bold {{ 'text-success' if p.salary_diff >= 0 else 'text-danger' }}">
+                                {{ '+' if p.salary_diff >= 0 else '' }}${{ '{:,}'.format(p.salary_diff) }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="text-center py-5 bg-white border rounded-4 shadow-sm mt-4">
+                <div class="mb-3">
+                    <i class="bi bi-shuffle display-3" style="color: var(--primary-blue); opacity: 0.25;"></i>
+                </div>
+                <h4 class="fw-bold text-muted">Awaiting Configuration</h4>
+                <p class="text-secondary mb-0">Select your current career to simulate high-efficiency pivot options.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

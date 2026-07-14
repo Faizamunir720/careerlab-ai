@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="row mb-5 justify-content-center text-center">
+        <div class="col-lg-8">
+            <h2 class="fw-bold mb-3">Multi-Track Comparison Matrix</h2>
+            <p class="text-muted">Analyze feasibility strategies across different roles.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-lg border-0 mb-5 rounded-4 overflow-hidden">
+        <div class="card-header bg-white text-dark fw-bold py-3 fs-5">
+            <i class="bi bi-bar-chart-fill me-2 text-primary"></i> Configure Comparison
+        </div>
+        <div class="card-body p-5">
+            <form method="POST" class="row g-4 justify-content-center">
+                <div class="col-md-3">
+                    <label class="form-label fs-7 fw-bold text-uppercase text-muted small ls-1">Role A</label>
+                    <div class="input-group shadow-sm rounded-3">
+                        <span class="input-group-text bg-white border-end-0"><i
+                                class="bi bi-person-badge text-muted"></i></span>
+                        <select name="career1" class="form-select border-start-0 fw-bold py-2">
+                            <option value="">Select...</option>
+                            {% for c in careers %}
+                            <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fs-7 fw-bold text-uppercase text-muted small ls-1">Role B</label>
+                    <div class="input-group shadow-sm rounded-3">
+                        <span class="input-group-text bg-white border-end-0"><i
+                                class="bi bi-person-badge text-muted"></i></span>
+                        <select name="career2" class="form-select border-start-0 fw-bold py-2">
+                            <option value="">Select...</option>
+                            {% for c in careers %}
+                            <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fs-7 fw-bold text-uppercase text-muted small ls-1">Role C</label>
+                    <div class="input-group shadow-sm rounded-3">
+                        <span class="input-group-text bg-white border-end-0"><i
+                                class="bi bi-person-badge text-muted"></i></span>
+                        <select name="career3" class="form-select border-start-0 fw-bold py-2">
+                            <option value="">Select...</option>
+                            {% for c in careers %}
+                            <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit"
+                        class="btn btn-primary w-100 fw-bold py-2 shadow transition-hover text-uppercase ls-1">
+                        <i class="bi bi-lightning-charge me-2"></i> Analyze
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if comparison %}
+    <div class="table-responsive rounded-4 shadow-sm border overflow-hidden">
+        <table class="table table-hover mb-0 bg-white text-center align-middle">
+            <thead class="bg-light border-bottom">
+                <tr>
+                    <th class="py-4 text-start ps-5 text-uppercase fs-7 text-muted ls-1">Dimension</th>
+                    {% for item in comparison %}
+                    <th class="py-4 text-dark fw-bold fs-5" width="{{ (80 // comparison|length)|int }}%">{{ item.name }}
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <!-- DESCRIPTION -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted">Core Focus</td>
+                    {% for item in comparison %}
+                    <td class="small text-muted px-4 py-4 fst-italic">{{ item.description }}</td>
+                    {% endfor %}
+                </tr>
+
+                <!-- SALARY -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted">Compensation</td>
+                    {% for item in comparison %}
+                    <td class="fs-5 fw-bold text-success py-4">{{ item.salary }}</td>
+                    {% endfor %}
+                </tr>
+
+                <!-- MARKET TREND -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted">Market Trend</td>
+                    {% for item in comparison %}
+                    <td class="py-4">
+                        {% if item.trend == 'Exploding' %}
+                        <span class="badge bg-success-subtle text-success border border-success fw-bold px-3 py-2"><i
+                                class="bi bi-graph-up-arrow me-1"></i> Exploding</span>
+                        {% elif item.trend == 'Growing' %}
+                        <span class="badge bg-success-subtle text-success border border-success fw-bold px-3 py-2"><i
+                                class="bi bi-graph-up me-1"></i> Growing</span>
+                        {% elif item.trend == 'Stable' %}
+                        <span class="badge bg-info-subtle text-info border border-info fw-bold px-3 py-2"><i
+                                class="bi bi-dash me-1"></i> Stable</span>
+                        {% else %}
+                        <span class="badge bg-danger-subtle text-danger border border-danger fw-bold px-3 py-2"><i
+                                class="bi bi-graph-down me-1"></i> Declining</span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <!-- AUTOMATION RISK -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted">AI Automation Risk</td>
+                    {% for item in comparison %}
+                    <td class="py-4">
+                        {% if item.automation > 0.4 %}
+                        <span class="badge bg-danger-subtle text-danger fw-bold px-3 py-1">High ({{ (item.automation *
+                            100)|int }}%)</span>
+                        <div class="small text-danger mt-1 fw-bold" style="font-size:0.75rem;">Disruption Likely</div>
+                        {% else %}
+                        <span class="badge bg-success-subtle text-success fw-bold px-3 py-1">Low ({{ (item.automation *
+                            100)|int }}%)</span>
+                        <div class="small text-success mt-1 fw-bold" style="font-size:0.75rem;">AI Resilient</div>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <!-- LEARNING CURVE -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted">Barrier to Entry</td>
+                    {% for item in comparison %}
+                    <td class="py-4">
+                        <span class="fw-bold text-dark">{{ item.learning_curve }}</span>
+                        <div class="small text-muted">~{{ item.min_years }} Years</div>
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <!-- REMOTE -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted">Remote Friendly</td>
+                    {% for item in comparison %}
+                    <td class="py-4">
+                        {% if item.remote >= 0.8 %}
+                        <i class="bi bi-wifi text-success fs-5" title="Very High"></i>
+                        {% elif item.remote >= 0.5 %}
+                        <i class="bi bi-wifi text-warning fs-5" title="Moderate"></i>
+                        {% else %}
+                        <i class="bi bi-building text-secondary fs-5" title="On-Site Preferred"></i>
+                        {% endif %}
+                        <span class="d-block small text-muted">{{ (item.remote * 100)|int }}% Factor</span>
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <!-- STRESS -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted border-bottom-0">Stress Level
+                    </td>
+                    {% for item in comparison %}
+                    <td class="py-4 border-bottom-0">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 6px; max-width: 80px;">
+                                <div class="progress-bar {{ 'bg-danger' if (item.stress | int) > 7 else 'bg-success' }}"
+                                    role="progressbar"
+                                    style="--progress-width: {{ ((item.stress or 0) | int) * 10 }}%;">
+                                </div>
+                            </div>
+                            <span class="small fw-bold text-muted">{{ item.stress }}/10</span>
+                        </div>
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <!-- CORE SKILLS -->
+                <tr>
+                    <td class="fw-bold text-start ps-5 text-uppercase fs-7 text-muted border-top">Top Core Skills</td>
+                    {% for item in comparison %}
+                    <td class="py-4 text-start px-4 align-top border-top">
+                        <ul class="list-unstyled mb-0">
+                            {% for s in item.core_skills %}
+                            <li class="small mb-1"><i class="bi bi-check2-circle text-primary me-1"></i> {{ s }}</li>
+                            {% endfor %}
+                            {% if item.other_skills > 0 %}
+                            <li class="small text-muted mt-2 fst-italic">+ {{ item.other_skills }} supporting skills
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

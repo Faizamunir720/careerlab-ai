@@ -1,0 +1,504 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Custom Styles for this Page Only (Scoped) -->
+<style>
+    /* RESET & LAYOUT */
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #020617 !important;
+        /* Deep Navy Blue */
+        background-image: linear-gradient(to bottom, #020617, #0f172a);
+        color: #f8fafc;
+        /* White text */
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+
+    #landingContent {
+        width: 100%;
+        overflow-x: hidden;
+        background: transparent;
+        color: #f8fafc;
+    }
+
+    /* GRADIENT TEXT & BG */
+    .gradient-text {
+        background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-bg {
+        background: linear-gradient(to right, #0061ff 0%, #60efff 100%);
+    }
+
+    .gradient-card-bg {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gradient-blue-purple {
+        background: linear-gradient(to right, #3b2667 0%, #bc78ec 100%);
+    }
+
+    /* NAVIGATION OVERRIDE */
+    .custom-nav {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-link-custom {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+    }
+
+    .nav-link-custom:hover {
+        opacity: 1;
+        color: #00f2fe;
+    }
+
+    /* BUTTONS */
+    .btn-glow {
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: none;
+    }
+
+    .btn-glow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+        color: white;
+    }
+
+    /* CARDS */
+    .feature-card {
+        flex: 1 1 300px;
+        background: rgba(30, 41, 59, 0.5);
+        /* Slate 800 with opacity */
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        padding: 40px 30px;
+        border-radius: 20px;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: #0072ff;
+        box-shadow: 0 20px 40px rgba(0, 114, 255, 0.15);
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* TESTIMONIALS */
+    .testimonial-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 30px;
+        margin: 15px;
+        flex: 1 1 300px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* UTILS */
+    .text-grey {
+        color: #cbd5e1;
+        /* Lighter grey-blue for better visibility */
+    }
+
+    .text-light-blue {
+        color: #a2d9ff;
+    }
+</style>
+
+<div id="landingContent">
+
+    <!-- Hero Section -->
+    <section
+        style="position: relative; padding: 120px 20px; text-align: center; overflow: hidden; background: radial-gradient(circle at 50% 10%, rgba(0, 114, 255, 0.15) 0%, rgba(0,0,0,0) 60%);">
+
+        <div style="position: relative; z-index: 2; max-width: 900px; margin: 0 auto 60px;">
+            <div
+                style="display: inline-block; padding: 8px 20px; background: rgba(0, 242, 254, 0.1); border-radius: 30px; border: 1px solid rgba(0, 242, 254, 0.3); margin-bottom: 25px;">
+                <span style="color: #00f2fe; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px;">✨ GENERATIVE
+                    CAREER ENGINE V3.0</span>
+            </div>
+
+            <h1
+                style="font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 30px; letter-spacing: -2px; color: #ffffff; text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);">
+                Don't Just Guess. <br>
+                <span class="gradient-text">Engineer Your Career.</span>
+            </h1>
+
+            <p
+                style="font-size: 1.25rem; color: #e2e8f0; max-width: 650px; margin: 0 auto 50px; line-height: 1.6; font-weight: 500;">
+                Traditional advice is vague. We use <strong>AI simulations</strong> and <strong>graph theory</strong> to
+                calculate the mathematical path to your dream job.
+            </p>
+
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="/recommend" class="btn-glow"
+                    style="padding: 16px 40px; font-size: 1.1rem; box-shadow: 0 0 20px rgba(0, 198, 255, 0.5);">Start
+                    Free Simulation</a>
+                <a href="/planner"
+                    style="padding: 16px 40px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.5); color: white; text-decoration: none; font-weight: 600; transition: all 0.3s; background: rgba(255,255,255,0.1); font-size: 1.1rem;">View
+                    Demo</a>
+            </div>
+        </div>
+
+        <!-- CSS UI MOCKUP (Replacing Image) -->
+        <div style="position: relative; max-width: 1000px; margin: 0 auto; perspective: 1500px; z-index: 1;">
+            <!-- Main Interface Card -->
+            <div
+                style="background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 20px; box-shadow: 0 50px 100px -20px rgba(2, 6, 23, 0.8), 0 0 0 1px rgba(255,255,255,0.1); transform: rotateX(10deg); transition: transform 0.5s;">
+                <!-- UI Header -->
+                <div
+                    style="display: flex; align-items: center; border-bottom: 1px solid #2a2a35; padding-bottom: 15px; margin-bottom: 20px;">
+                    <div style="display: flex; gap: 8px;">
+                        <div style="width: 12px; height: 12px; rounded: 50%; background: #ff5f56; border-radius: 50%;">
+                        </div>
+                        <div style="width: 12px; height: 12px; rounded: 50%; background: #ffbd2e; border-radius: 50%;">
+                        </div>
+                        <div style="width: 12px; height: 12px; rounded: 50%; background: #27c93f; border-radius: 50%;">
+                        </div>
+                    </div>
+                    <div
+                        style="margin-left: 20px; background: #000; border-radius: 6px; padding: 4px 12px; font-family: monospace; color: #666; font-size: 0.8rem; width: 300px;">
+                        careerlab_agent.py --run-simulation --target="data_scientist"</div>
+                </div>
+
+                <!-- UI Content Grid -->
+                <div style="display: grid; grid-template-columns: 250px 1fr; gap: 20px; text-align: left;">
+                    <!-- Sidebar -->
+                    <div
+                        style="background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 15px; border: 1px solid rgba(148, 163, 184, 0.1);">
+                        <div
+                            style="color: #666; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                            Analysis Output</div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="color: #fff; font-size: 0.9rem; margin-bottom: 5px;">Market Demand</div>
+                            <div style="height: 4px; background: #222; border-radius: 2px;">
+                                <div
+                                    style="width: 92%; height: 100%; background: #27c93f; box-shadow: 0 0 10px #27c93f;">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="color: #fff; font-size: 0.9rem; margin-bottom: 5px;">Salary Potential</div>
+                            <div style="height: 4px; background: #222; border-radius: 2px;">
+                                <div
+                                    style="width: 85%; height: 100%; background: #00f2fe; box-shadow: 0 0 10px #00f2fe;">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="color: #fff; font-size: 0.9rem; margin-bottom: 5px;">Automation Risk</div>
+                            <div style="height: 4px; background: #222; border-radius: 2px;">
+                                <div style="width: 12%; height: 100%; background: #ff5f56;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Graph Area -->
+                    <div
+                        style="background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 20px; position: relative; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(148, 163, 184, 0.1);">
+                        <!-- Simulated Graph Lines -->
+                        <svg viewBox="0 0 600 200" style="width: 100%; height: 100%;">
+                            <path d="M0,150 C100,150 150,100 250,80 C350,60 400,90 500,40 C550,15 600,10" fill="none"
+                                stroke="#00c6ff" stroke-width="3" />
+                            <circle cx="250" cy="80" r="4" fill="#00c6ff" />
+                            <text x="260" y="75" fill="#fff" font-size="12" font-family="monospace">Learned:
+                                Python</text>
+
+                            <path d="M0,180 C120,170 180,160 300,140 C400,120 500,130 600,100" fill="none" stroke="#333"
+                                stroke-width="2" stroke-dasharray="5,5" />
+                        </svg>
+
+                        <!-- Floating Overlay Card -->
+                        <div
+                            style="position: absolute; bottom: 20px; right: 20px; background: rgba(30,30,40,0.9); border: 1px solid #444; padding: 15px; border-radius: 10px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 0.8rem; color: #888; margin-bottom: 5px;">Current Projection</div>
+                            <div style="font-size: 1.2rem; color: #fff; font-weight: 700;">Data Scientist</div>
+                            <div style="font-size: 0.9rem; color: #27c93f; margin-top: 5px;">▲ 94.2% Match</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: TRENDING PATHS MARQUEE -->
+    <section
+        style="background: rgba(2, 6, 23, 0.5); padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); overflow: hidden; white-space: nowrap; backdrop-filter: blur(5px);">
+        <div style="display: inline-block; animation: marquee 30s linear infinite;">
+            <span style="font-size: 1.1rem; color: #cbd5e1; margin: 0 40px; font-family: monospace;">[MARKET_DATA]
+                Demand
+                for Rust Developers <span style="color: #4ade80;">▲ +14.2%</span></span>
+            <span style="font-size: 1.1rem; color: #cbd5e1; margin: 0 40px; font-family: monospace;">[RISK_ANALYSIS]
+                Manual
+                QA Automation Prob <span style="color: #f87171;">92.8%</span></span>
+            <span style="font-size: 1.1rem; color: #cbd5e1; margin: 0 40px; font-family: monospace;">[OPPORTUNITY]
+                Fintech
+                Product Mgr <span style="color: #fff;">$145k avg</span></span>
+            <span style="font-size: 1.1rem; color: #cbd5e1; margin: 0 40px; font-family: monospace;">[SKILL_GAP]
+                Kubernetes
+                + AWS Security <span style="color: #22d3ee;">High Demand</span></span>
+            <span style="font-size: 1.1rem; color: #cbd5e1; margin: 0 40px; font-family: monospace;">[TREND] GenAI
+                Integration Specialists <span style="color: #4ade80;">▲ +200% YoY</span></span>
+        </div>
+        <style>
+            @keyframes marquee {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+        </style>
+    </section>
+
+    <!-- At a Glance (Stats) -->
+    <section
+        style="background: transparent; padding: 60px 20px; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div
+            style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; text-align: center;">
+            <div style="flex: 1 1 200px;">
+                <h3 style="font-size: 3.5rem; font-weight: 700; margin: 0; color: white;">15k+</h3>
+                <p style="color: #cbd5e1; font-size: 1rem; font-weight: 500; margin-top: 5px;">Simulations Run</p>
+            </div>
+            <div style="flex: 1 1 200px;">
+                <h3 style="font-size: 3.5rem; font-weight: 700; margin: 0; color: white;">93%</h3>
+                <p style="color: #cbd5e1; font-size: 1rem; font-weight: 500; margin-top: 5px;">Skill Match Accuracy</p>
+            </div>
+            <div style="flex: 1 1 200px;">
+                <h3 style="font-size: 3.5rem; font-weight: 700; margin: 0; color: white;">$24k</h3>
+                <p style="color: #cbd5e1; font-size: 1rem; font-weight: 500; margin-top: 5px;">Avg Salary Boost</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem / Real Talk Section -->
+    <section style="padding: 100px 20px;">
+        <div
+            style="max-width: 1100px; margin: 0 auto; background: rgba(30, 41, 59, 0.4); border-radius: 30px; padding: 60px; border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; backdrop-filter: blur(10px);">
+            <!-- Decorative Gradient Blob -->
+            <div
+                style="position: absolute; top: -50px; right: -50px; width: 300px; height: 300px; background: #0061ff; filter: blur(100px); opacity: 0.15;">
+            </div>
+
+            <div
+                style="display: flex; flex-wrap: wrap; align-items: center; gap: 50px; position: relative; z-index: 2;">
+                <div style="flex: 1 1 400px;">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; color: white;">
+                        The Job Market is <span style="color: #ef4444;">Broken.</span>
+                    </h2>
+                    <p style="color: #cbd5e1; font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px;">
+                        "Follow your passion" is terrible advice when AI is automating entire industries. You need a
+                        strategy, not a slogan.
+                    </p>
+                    <ul style="list-style: none; padding: 0; color: #e2e8f0; font-size: 1rem;">
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <span style="color: #ef4444; margin-right: 15px; font-size: 1.2rem;">✕</span> Personality
+                            tests assume the market cares about your feelings.
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <span style="color: #ef4444; margin-right: 15px; font-size: 1.2rem;">✕</span> Generic
+                            roadmaps expire in 6 months.
+                        </li>
+                        <li style="display: flex; align-items: center;">
+                            <span style="color: #00f2fe; margin-right: 15px; font-size: 1.2rem;">✓</span> <strong>We
+                                analyze 50+ variables to find what actually pays.</strong>
+                        </li>
+                    </ul>
+                </div>
+                <div style="flex: 1 1 400px; text-align: center;">
+                    <div
+                        style="background: linear-gradient(135deg, #1e293b, #0f172a); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h3 style="margin: 0 0 10px 0; color: white;">Automation Risk Index</h3>
+                        <div style="font-size: 4rem; font-weight: 800; color: #ef4444;">85%</div>
+                        <p style="color: #94a3b8; font-size: 0.9rem;">For Content & Data Entry Roles</p>
+                        <div
+                            style="height: 6px; background: #334155; border-radius: 3px; margin-top: 20px; overflow: hidden;">
+                            <div style="width: 85%; height: 100%; background: #ef4444;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section style="padding: 50px 20px; text-align: center;">
+        <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 60px; color: white;">Why We're Different</h2>
+        <div
+            style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto;">
+            <!-- Card 1 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-cpu"></i></div>
+                <h3 style="color: white; font-size: 1.5rem; margin-bottom: 15px;">Prolog Logic Engine</h3>
+                <p style="color: #cbd5e1; line-height: 1.6;">We use symbolic AI to trace logical dependencies between
+                    skills, ensuring your path is valid.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                <h3 style="color: white; font-size: 1.5rem; margin-bottom: 15px;">Genetic Optimization</h3>
+                <p style="color: #cbd5e1; line-height: 1.6;">Our algorithms simulate thousands of career moves to find
+                    the
+                    highest salary with lowest stress.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-shield-exclamation"></i></div>
+                <h3 style="color: white; font-size: 1.5rem; margin-bottom: 15px;">Disruption Shield</h3>
+                <p style="color: #cbd5e1; line-height: 1.6;">We flag roles at risk of AI automation so you don't waste
+                    years learning obsolete tools.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-shuffle"></i></div>
+                <h3 style="color: white; font-size: 1.5rem; margin-bottom: 15px;">Smart Pivot</h3>
+                <p style="color: #cbd5e1; line-height: 1.6;">Stuck? We calculate the "path of least resistance" to
+                    switch
+                    industries based on your current skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="padding: 80px 20px; background: rgba(5, 10, 20, 0.3);">
+        <h2 style="text-align: center; font-size: 2.5rem; font-weight: 700; margin-bottom: 50px; color: white;">Real
+            Results</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; max-width: 1100px; margin: 0 auto;">
+            <div class="testimonial-card">
+                <p style="color: #e2e8f0; font-style: italic; margin-bottom: 20px; line-height: 1.6;">"I was going to be
+                    an
+                    SEO writer. The Disruption Simulator showed me that was 90% risk. I pivoted to UX data analysis and
+                    doubled my starting offer."</p>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 50px; height: 50px; background: #475569; border-radius: 50%;"></div>
+                    <div>
+                        <div style="font-weight: 700; color: white;">Sarah M.</div>
+                        <div style="font-size: 0.85rem; color: #94a3b8;">UX Researcher @TechCorp</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p style="color: #e2e8f0; font-style: italic; margin-bottom: 20px; line-height: 1.6;">"The roadmap
+                    feature
+                    is insane. It didn't just tell me 'learn Python', it told me exactly which libraries were in demand
+                    for Bio-informatics."</p>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 50px; height: 50px; background: #475569; border-radius: 50%;"></div>
+                    <div>
+                        <div style="font-weight: 700; color: white;">James D.</div>
+                        <div style="font-size: 0.85rem; color: #94a3b8;">Bio-informatics Student</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Steps) -->
+    <section style="padding: 80px 20px;">
+        <h2 style="text-align: center; font-size: 2.5rem; font-weight: 700; margin-bottom: 60px; color: white;">How It
+            Works</h2>
+        <div
+            style="display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; max-width: 1000px; margin: 0 auto;">
+            <div style="flex: 1 1 250px; text-align: center;">
+                <div
+                    style="width: 60px; height: 60px; background: #0072ff; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin: 0 auto 20px;">
+                    1</div>
+                <h3 style="color: white; margin-bottom: 15px;">Input Constraints</h3>
+                <p style="color: #cbd5e1;">Tell us your salary goals, stress tolerance, and interests.</p>
+            </div>
+            <div style="flex: 1 1 250px; text-align: center;">
+                <div
+                    style="width: 60px; height: 60px; background: #00c6ff; color: black; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin: 0 auto 20px;">
+                    2</div>
+                <h3 style="color: white; margin-bottom: 15px;">Run Simulation</h3>
+                <p style="color: #cbd5e1;">Our engine tests 5000+ paths to find your optimal fit.</p>
+            </div>
+            <div style="flex: 1 1 250px; text-align: center;">
+                <div
+                    style="width: 60px; height: 60px; background: white; color: black; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin: 0 auto 20px;">
+                    3</div>
+                <h3 style="color: white; margin-bottom: 15px;">Get Roadmap</h3>
+                <p style="color: #cbd5e1;">Receive a quarter-by-quarter plan to execute.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 60px 20px; max-width: 800px; margin: 0 auto;">
+        <h2 style="text-align: center; font-size: 2.5rem; font-weight: 700; margin-bottom: 40px; color: white;">FAQ</h2>
+
+        <details
+            style="margin-bottom: 15px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+            <summary style="cursor: pointer; font-weight: 600; color: white;">Is this free?</summary>
+            <div style="margin-top: 10px; color: #cbd5e1; line-height: 1.6;">Yes, the basic simulation and discovery
+                tools
+                are completely free for students.</div>
+        </details>
+
+        <details
+            style="margin-bottom: 15px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+            <summary style="cursor: pointer; font-weight: 600; color: white;">How accurate is the AI?</summary>
+            <div style="margin-top: 10px; color: #cbd5e1; line-height: 1.6;">We use real-time market data from major job
+                boards and research papers to probability-weight every recommendation.</div>
+        </details>
+
+        <details
+            style="margin-bottom: 15px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+            <summary style="cursor: pointer; font-weight: 600; color: white;">Can I switch careers later?</summary>
+            <div style="margin-top: 10px; color: #cbd5e1; line-height: 1.6;">Absolutely. Use our 'Smart Pivot' tool to
+                find
+                the most efficient route to a new field at any time.</div>
+        </details>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="border-top: 1px solid rgba(255,255,255,0.1); padding: 60px 20px; margin-top: 60px; text-align: center;">
+        <h2 style="color: white; margin-bottom: 20px;">Ready to get serious?</h2>
+        <a href="/recommend" class="btn-glow" style="display: inline-block; margin-bottom: 40px;">Launch CareerLab</a>
+        <div style="color: #64748b; font-size: 0.9rem;">&copy; 2025 CAREERLAB AI. All rights reserved.</div>
+    </footer>
+
+</div>
+
+<!-- Include Fonts (Poppins) from Google -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+{% endblock %}

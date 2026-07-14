@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+            <h1 class="fw-bold mb-3">Realistic Disruption Simulator</h1>
+            <p class="text-secondary lead">Simulate realistic setbacks and see how your plan adapts.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow-lg border-0 mb-4 rounded-4 overflow-hidden sticky-top" style="top:100px;">
+                <div class="card-header text-white fw-bold py-3"
+                    style="background-color: var(--primary-blue) !important;">
+                    <i class="bi bi-sliders me-2"></i> Configure Constraints
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fs-7 fw-bold text-muted text-uppercase small">Career Path</label>
+                            <select name="career" class="form-select fw-bold py-2 shadow-sm" required>
+                                {% for c in careers %}
+                                <option value="{{ c }}" {% if c==selected_career %}selected{% endif %}>{{ c }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fs-7 fw-bold text-muted text-uppercase small">Disruption
+                                Category</label>
+
+                            <!-- TIME -->
+                            <h6 class="fs-8 text-uppercase fw-bold text-primary mb-2 mt-3">Time Constraints</h6>
+                            <div class="d-grid gap-2 mb-3">
+                                <input type="radio" class="btn-check" name="event" id="ev1" value="Failed_Subject"
+                                    checked>
+                                <label class="btn btn-outline-secondary text-start fs-6 py-2" for="ev1">
+                                    FAILED CORE SUBJECT (+6mo)
+                                </label>
+                                <input type="radio" class="btn-check" name="event" id="ev2" value="Health_Break">
+                                <label class="btn btn-outline-secondary text-start fs-6 py-2" for="ev2">
+                                    HEALTH BREAK (+3-12mo)
+                                </label>
+                            </div>
+
+                            <!-- CAPACITY -->
+                            <h6 class="fs-8 text-uppercase fw-bold text-primary mb-2 mt-3">Capacity Constraints</h6>
+                            <div class="d-grid gap-2 mb-3">
+                                <input type="radio" class="btn-check" name="event" id="ev3" value="Burnout">
+                                <label class="btn btn-outline-secondary text-start fs-6 py-2" for="ev3">
+                                    BURNOUT (Reduced Pace)
+                                </label>
+                                <input type="radio" class="btn-check" name="event" id="ev4" value="Part_Time_Job">
+                                <label class="btn btn-outline-secondary text-start fs-6 py-2" for="ev4">
+                                    PART-TIME JOB OBLIGATION
+                                </label>
+                            </div>
+
+                            <!-- MARKET -->
+                            <h6 class="fs-8 text-uppercase fw-bold text-primary mb-2 mt-3">Market Constraints</h6>
+                            <div class="d-grid gap-2 mb-3">
+                                <input type="radio" class="btn-check" name="event" id="ev5" value="Hiring_Freeze">
+                                <label class="btn btn-outline-secondary text-start fs-6 py-2" for="ev5">
+                                    HIRING FREEZE
+                                </label>
+                                <input type="radio" class="btn-check" name="event" id="ev6" value="Budget_Cut">
+                                <label class="btn btn-outline-secondary text-start fs-6 py-2" for="ev6">
+                                    BUDGET CUT (No Paid Certs)
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="btn btn-primary w-100 fw-bold py-3 shadow-sm transition-hover text-uppercase ls-1">
+                            <i class="bi bi-calculator me-2"></i> Calculate Impact
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            {% if result %}
+            <div class="card border-0 shadow-lg border-top border-4 border-primary rounded-4 overflow-hidden">
+                <div class="card-body p-5">
+                    <!-- HEADER -->
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary-subtle text-primary rounded p-3 me-3 shadow-sm">
+                            <i class="bi bi-clipboard-data fs-3"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-light text-muted border mb-2 text-uppercase ls-1">{{ result.category
+                                }}</span>
+                            <h3 class="fw-bold mb-1">{{ result.event }}</h3>
+                            <p class="text-secondary mb-0">{{ result.message }}</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 opacity-10">
+
+                    <!-- ANALYTICAL GRID -->
+                    <h6 class="fw-bold text-dark text-uppercase fs-7 mb-4 ls-1">Causal Impact Analysis</h6>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-3 h-100 border">
+                                <h6 class="text-muted small fw-bold text-uppercase mb-3">Feasibility Score</h6>
+                                <div class="d-flex align-items-baseline mb-2">
+                                    <h2 class="fw-bold text-secondary mb-0 me-3 opacity-50"
+                                        style="text-decoration: line-through;">{{ result.before.feasibility }}%</h2>
+                                    <i class="bi bi-arrow-right text-dark mx-2 fs-5"></i>
+                                    <h2 class="fw-bold text-dark mb-0">{{ result.after.feasibility }}%</h2>
+                                </div>
+                                <span
+                                    class="badge {{ 'bg-danger' if result.delta.feasibility_drop > 20 else 'bg-warning text-dark' }}">Dropped
+                                    {{ result.delta.feasibility_drop }} points</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-3 h-100 border">
+                                <h6 class="text-muted small fw-bold text-uppercase mb-3">Completion Timeline</h6>
+                                <div class="d-flex align-items-baseline mb-2">
+                                    <h2 class="fw-bold text-secondary mb-0 me-3 opacity-50">{{ result.before.timeline }}
+                                    </h2>
+                                    <i class="bi bi-arrow-right text-dark mx-2 fs-5"></i>
+                                    <h2 class="fw-bold text-dark mb-0">{{ result.after.timeline }}</h2>
+                                </div>
+                                <span
+                                    class="badge {{ 'bg-danger' if result.delta.time_added > 2 else 'bg-info text-dark' }}">Extended
+                                    by {{ result.delta.time_added }} Quarters</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REPAIR STRATEGY -->
+                    <div class="row mb-5">
+                        <div class="col-12">
+                            <h6 class="fw-bold text-success text-uppercase fs-7 mb-3 ls-1">Recommended Adjustments</h6>
+                            <div class="bg-white p-0 rounded-3">
+                                <ul class="list-group list-group-flush border rounded-3">
+                                    {% for action in result.actions %}
+                                    <li class="list-group-item py-3 d-flex align-items-center">
+                                        <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                                        <span class="fw-bold text-dark">{{ action }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADAPTED ROADMAP -->
+                    <h6 class="fw-bold text-uppercase fs-7 mb-3 ls-1" style="color: var(--primary-blue);">Revised
+                        Roadmap</h6>
+                    <div class="timeline position-relative ps-4 border-start border-3"
+                        style="border-color: #e9ecef !important;">
+                        {% for q in result.adapted_roadmap %}
+                        <div class="mb-4 position-relative">
+                            <div class="position-absolute bg-white rounded-circle"
+                                style="width: 14px; height: 14px; left: -24px; top: 4px; border: 3px solid var(--primary-blue);">
+                            </div>
+                            <h6 class="fw-bold mb-2" style="color: var(--primary-blue);">Quarter {{ q.quarter }}</h6>
+                            <div>
+                                {% for s in q.skills %}
+                                <span class="badge bg-light text-dark border me-1 mb-1 py-2 px-3 fw-normal">{{ s.name if
+                                    s is mapping else s }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5 bg-white border rounded-4 shadow-sm mt-4">
+                <i class="bi bi-sliders display-1 text-secondary opacity-25 mb-3"></i>
+                <h4 class="fw-bold text-muted">Ready to Simulate</h4>
+                <p class="text-secondary mb-0">Apply a constraint (Time, Money, Capacity) to stress-test your plan.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

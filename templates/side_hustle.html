@@ -1,0 +1,520 @@
+{% extends "base.html" %}
+
+{% block title %}Side Hustle Assistant | Professional Career Intelligence{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --accent-blue: #0d6efd;
+        --accent-purple: #6f42c1;
+        --text-muted: #6c757d;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .hero-glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 4rem 0 2rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Layout */
+    .sticky-panel {
+        position: sticky;
+        top: 2rem;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+    }
+
+    /* Skill Bank */
+    .skill-bank {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-bank-search {
+        border-radius: 1rem;
+        border: 1px solid #dee2e6;
+        padding: 0.75rem 1.25rem;
+        margin-bottom: 1.5rem;
+        font-size: 1rem;
+    }
+
+    .skill-scroll {
+        max-height: 350px;
+        /* Increased for better browsing */
+        overflow-y: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 0.5rem;
+        border: 1px inset rgba(0, 0, 0, 0.02);
+        border-radius: 1rem;
+    }
+
+    .skill-badge {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        background: #f1f3f5;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        user-select: none;
+        color: #495057;
+        font-weight: 500;
+    }
+
+    .skill-badge:hover {
+        background: #e9ecef;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-badge.selected {
+        background: var(--accent-blue);
+        color: white;
+        border-color: var(--accent-blue);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+    }
+
+    .skill-badge.suggested {
+        border: 1px dashed var(--accent-purple);
+        color: var(--accent-purple);
+        background: #f3f0ff;
+    }
+
+    /* Filters */
+    .filter-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin-top: 2rem;
+    }
+
+    .filter-group label {
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: #212529;
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+
+    .filter-select {
+        border-radius: 0.75rem;
+        padding: 0.75rem;
+        font-size: 0.95rem;
+        border: 1px solid #dee2e6;
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+
+    /* Result Cards */
+    .hustle-card {
+        background: white;
+        border-radius: 1.5rem;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .hustle-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-accent-strip {
+        height: 8px;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    }
+
+    .score-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .score-high {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .score-mid {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .score-low {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .rationale-box {
+        background: #f1f8ff;
+        border-left: 5px solid var(--accent-blue);
+        padding: 1rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+        margin: 1.25rem 0;
+        color: #2c3e50;
+    }
+
+    .insight-badge {
+        font-size: 0.75rem;
+        background: #e7f3ff;
+        color: #007bff;
+        padding: 0.25rem 0.6rem;
+        border-radius: 0.5rem;
+        margin-top: 0.5rem;
+        display: inline-block;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 6rem 2rem;
+        background: white;
+        border-radius: 2rem;
+        border: 2px dashed #dee2e6;
+    }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+        .sticky-panel {
+            position: static;
+            max-height: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-glass text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bolder mb-3">Your <span class="text-primary">Skills</span>, Monetized.</h1>
+        <p class="lead text-muted mx-auto mb-4" style="max-width: 700px;">
+            Don't let your talents gather dust. Our logical matching engine connects your specific background
+            to verified income streams. <strong>Browse the Skill Bank to begin.</strong>
+        </p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-5">
+        <!-- Control Center -->
+        <div class="col-lg-4">
+            <div class="sticky-panel">
+                <!-- Skill Bank Section -->
+                <div class="skill-bank">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="fw-bold m-0"><i class="bi bi-bank2 me-2 text-primary"></i>Skill Bank</h4>
+                        <span id="selectedCount" class="badge bg-primary rounded-pill">0</span>
+                    </div>
+                    <p class="small text-muted mb-3">Browse and select skills you possess. Our AI understands related
+                        abilities automatically.</p>
+
+                    <div class="position-relative">
+                        <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
+                        <input type="text" id="skillSearch" class="form-control skill-bank-search ps-5"
+                            placeholder="Search 100+ skills...">
+                    </div>
+
+                    <div class="skill-scroll" id="skillBank">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Strategic Filters -->
+                <div class="filter-card">
+                    <h5 class="fw-bold mb-4 text-primary">Strategic Profile</h5>
+
+                    <div class="filter-group mb-4">
+                        <label>Investment Capital</label>
+                        <select id="budget" class="form-select filter-select">
+                            <option value="free" selected>None / Skill Only ($0)</option>
+                            <option value="low">Minimal (< $100)</option>
+                            <option value="mid">Bootstrap (< $500)</option>
+                            <option value="high">Investment ($500+)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group mb-4">
+                        <label>Weekly Commitment</label>
+                        <select id="lifestyle" class="form-select filter-select">
+                            <option value="one_hour_daily" selected>Daily Habit (1hr/day)</option>
+                            <option value="weekend_warrior">Weekend Grinding (5-10hrs)</option>
+                            <option value="seasonal">Project-Based (Bursts)</option>
+                            <option value="passive">Passive Setup (One-time)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group mb-4">
+                        <label>Primary Incentive</label>
+                        <select id="goal" class="form-select filter-select">
+                            <option value="quick_cash" selected>Immediate Cash Flow</option>
+                            <option value="skill_building">Career Development</option>
+                            <option value="high_dividend">Long-term Dividends</option>
+                            <option value="portfolio_builder">Market Credibility</option>
+                        </select>
+                    </div>
+
+                    <button id="findBtn" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-lg mb-2">
+                        Analyze My Opportunities
+                    </button>
+                    <button id="resetBtn" class="btn btn-outline-secondary btn-sm w-100 border-0">Reset Logic
+                        Path</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights & Results -->
+        <div class="col-lg-8">
+            <div id="loading" class="text-center d-none" style="padding: 10rem 0;">
+                <div class="spinner-grow text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+                <h4 class="fw-bold">Running Logical Simulations</h4>
+                <p class="text-muted">Extracting match pathways from your skill profile...</p>
+            </div>
+
+            <div id="resultsWrapper">
+                <!-- Smart Suggestions Area -->
+                <div id="suggestionBox" class="mb-4 d-none">
+                    <div class="bg-white p-4 rounded-4 shadow-sm border border-primary-subtle">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-lightbulb-fill me-2"></i>Logical
+                            Extensions</h6>
+                        <p class="small text-muted mb-3">Based on your selections, you likely also have these related
+                            skills:</p>
+                        <div id="suggestionGrid" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="hustleGrid">
+                    <!-- Default State -->
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <i class="bi bi-person-lines-fill display-2 mb-4 text-primary opacity-25"></i>
+                            <h3 class="fw-bold">Ready to Analyze</h3>
+                            <p class="text-muted mb-0">Select your core strengths from the <strong>Skill Bank</strong>
+                                to see personalized matches.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let masterSkillList = [];
+    let activeSkills = new Set();
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await loadSkills();
+        setupEvents();
+    });
+
+    async function loadSkills() {
+        try {
+            const r = await fetch('/api/side-hustle/skills');
+            masterSkillList = await r.json();
+            renderBank();
+        } catch (e) { console.error("Skill load failed", e); }
+    }
+
+    function renderBank() {
+        const grid = document.getElementById('skillBank');
+        const search = document.getElementById('skillSearch').value.toLowerCase();
+        grid.innerHTML = '';
+
+        masterSkillList.forEach(s => {
+            if (s.toLowerCase().includes(search)) {
+                const b = document.createElement('div');
+                b.className = `skill-badge ${activeSkills.has(s) ? 'selected' : ''}`;
+                b.textContent = s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                b.onclick = () => {
+                    if (activeSkills.has(s)) activeSkills.delete(s);
+                    else activeSkills.add(s);
+                    renderBank();
+                    updateUI();
+                };
+                grid.appendChild(b);
+            }
+        });
+    }
+
+    function updateUI() {
+        document.getElementById('selectedCount').textContent = activeSkills.size;
+    }
+
+    function setupEvents() {
+        document.getElementById('skillSearch').oninput = renderBank;
+        document.getElementById('findBtn').onclick = find;
+        document.getElementById('resetBtn').onclick = reset;
+    }
+
+    async function find() {
+        if (activeSkills.size === 0) {
+            alert("The engine requires at least one skill to calculate pathways.");
+            return;
+        }
+
+        const loader = document.getElementById('loading');
+        const results = document.getElementById('resultsWrapper');
+        const grid = document.getElementById('hustleGrid');
+
+        loader.classList.remove('d-none');
+        results.classList.add('opacity-25');
+
+        const payload = {
+            user_skills: Array.from(activeSkills),
+            budget: document.getElementById('budget').value,
+            lifestyle: document.getElementById('lifestyle').value,
+            goal: document.getElementById('goal').value
+        };
+
+        try {
+            const resp = await fetch('/api/side-hustle/recommendations', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json();
+            renderHustles(data.recommendations);
+            renderSuggestions(data.suggestions);
+        } catch (e) {
+            grid.innerHTML = `<div class="alert alert-danger">Matching Error: ${e.message}</div>`;
+        } finally {
+            loader.classList.add('d-none');
+            results.classList.remove('opacity-25');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function renderHustles(items) {
+        const grid = document.getElementById('hustleGrid');
+        grid.innerHTML = '';
+
+        if (!items || items.length === 0) {
+            grid.innerHTML = `
+                <div class="col-12">
+                    <div class="empty-state">
+                        <h4>No logical matches found.</h4>
+                        <p class="text-muted">Try broadening your skill selection or adjusting your lifestyle filters.</p>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        items.forEach(h => {
+            const scoreClass = h.feasibility_score >= 80 ? 'score-high' : (h.feasibility_score >= 50 ? 'score-mid' : 'score-low');
+
+            const card = document.createElement('div');
+            card.className = 'col-md-6';
+            card.innerHTML = `
+                <div class="hustle-card">
+                    <div class="card-accent-strip"></div>
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <h4 class="fw-bold mb-1">${h.name}</h4>
+                                <span class="badge bg-light text-primary">${h.category}</span>
+                            </div>
+                            <div class="score-circle ${scoreClass}">${Math.round(h.feasibility_score)}%</div>
+                        </div>
+
+                        <p class="text-muted small mb-3">${h.description}</p>
+
+                        <div class="rationale-box">
+                            <div class="fw-bold mb-1 small text-primary text-uppercase">Analysis Rationale</div>
+                            <div class="mb-2">${h.rationale}</div>
+                            <div class="d-flex flex-wrap gap-1">
+                                ${h.matched_skills.map(s => `<span class="badge bg-white text-dark border small fw-normal">${s}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        ${h.logic_insights.length > 0 ? `
+                        <div class="mb-3">
+                            ${h.logic_insights.map(i => `<span class="insight-badge"><i class="bi bi-info-circle me-1"></i>${i}</span>`).join(' ')}
+                        </div>` : ''}
+
+                        <div class="row mt-4 pt-3 border-top g-0 text-center">
+                            <div class="col-6 border-end">
+                                <small class="text-muted d-block">Monthly Potential</small>
+                                <span class="fw-bold text-dark">$${h.potential_income.min} - $${h.potential_income.max}</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Difficulty</small>
+                                <span class="fw-bold text-dark">${h.difficulty.toUpperCase()}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function renderSuggestions(suggs) {
+        const box = document.getElementById('suggestionBox');
+        const grid = document.getElementById('suggestionGrid');
+
+        if (!suggs || suggs.length === 0) {
+            box.classList.add('d-none');
+            return;
+        }
+
+        box.classList.remove('d-none');
+        grid.innerHTML = '';
+
+        suggs.forEach(s => {
+            const b = document.createElement('span');
+            b.className = 'skill-badge suggested';
+            b.innerHTML = `<i class="bi bi-plus me-1"></i>${s}`;
+            b.onclick = () => {
+                const raw = s.toLowerCase().replace(/ /g, '_');
+                activeSkills.add(raw);
+                renderBank();
+                find();
+            };
+            grid.appendChild(b);
+        });
+    }
+
+    function reset() {
+        activeSkills.clear();
+        document.getElementById('skillSearch').value = '';
+        renderBank();
+        updateUI();
+        document.getElementById('suggestionBox').classList.add('d-none');
+        document.getElementById('hustleGrid').innerHTML = `
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="bi bi-person-lines-fill display-2 mb-4 text-primary opacity-25"></i>
+                    <h3 class="fw-bold">Ready to Analyze</h3>
+                    <p class="text-muted mb-0">Select your core strengths from the <strong>Skill Bank</strong> to see personalized matches.</p>
+                </div>
+            </div>
+        `;
+    }
+</script>
+{% endblock %}

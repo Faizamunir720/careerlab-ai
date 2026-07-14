@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- TIMELINE MACRO -->
+{% macro render_timeline(track, track_id) %}
+<div class="timeline ps-3">
+    {% for q in track %}
+    <div class="timeline-item pb-5 position-relative border-start border-2 border-light ps-4">
+        <!-- Timeline Dot -->
+        <div class="position-absolute top-0 start-0 translate-middle bg-white border border-4 border-primary rounded-circle"
+            style="width: 24px; height: 24px; margin-top: 5px;"></div>
+
+        <!-- QUARTER HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold text-primary mb-0">Quarter {{ q.quarter }}</h5>
+            <span class="badge bg-light text-secondary border">3 Months</span>
+        </div>
+
+        <!-- SKILL GRID (THE "SQUARE QUARTERS") -->
+        <div class="row g-3">
+            {% for skill in q.skills %}
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm bg-white hover-scale">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="fw-bold text-dark mb-0 text-truncate" title="{{ skill.name }}">{{ skill.name }}
+                            </h6>
+                            <i class="bi bi-check-circle text-muted opacity-25"></i>
+                        </div>
+                        <hr class="my-2 opacity-10">
+                        <!-- Course Info -->
+                        <div class="d-flex align-items-center mb-1">
+                            <div class="icon-square bg-primary-subtle text-primary rounded-circle p-1 me-2"
+                                style="width: 24px; height: 24px;">
+                                <i class="bi bi-journal-bookmark" style="font-size: 0.7rem;"></i>
+                            </div>
+                            <span class="small text-secondary text-truncate" style="max-width: 150px;"
+                                title="{{ skill.course }}">
+                                {{ skill.course }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- EXPANDABLE SCHEDULE BUTTON -->
+        <div class="mt-3">
+            <button class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3" type="button"
+                data-bs-toggle="collapse" data-bs-target="#schedule{{ track_id }}Q{{ q.quarter }}" aria-expanded="false"
+                aria-controls="schedule{{ track_id }}Q{{ q.quarter }}">
+                <i class="bi bi-calendar-week me-2"></i>View 12-Week Schedule
+            </button>
+        </div>
+
+        <!-- COLLAPSIBLE DETAILED SCHEDULE -->
+        <div class="collapse mt-3" id="schedule{{ track_id }}Q{{ q.quarter }}">
+            <div class="card card-body bg-light border-0 rounded-4 p-4">
+                <h6 class="fw-bold text-secondary text-uppercase ls-1 mb-3">Monthly Breakdown</h6>
+                <div class="row g-3">
+                    {% for m in q.months %}
+                    <div class="col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-2">
+                                <span class="badge bg-primary-subtle text-primary">{{ m.name }}</span>
+                            </div>
+                            <div class="card-body p-3">
+                                <p class="fw-bold text-dark small mb-2">{{ m.focus }}</p>
+                                <ul class="list-unstyled mb-0">
+                                    {% for w in m.weeks %}
+                                    <li class="d-flex align-items-start mb-1">
+                                        <i class="bi bi-dot text-primary me-1 fs-5" style="margin-top: -5px;"></i>
+                                        <span class="text-secondary small" style="font-size: 0.85rem;">{{ w }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+<div class="container py-5">
+
+    <!-- 1. PREMIUM HEADER / CONFIGURATION -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden"
+                style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <div class="card-body p-4 p-md-5">
+                    <div class="row align-items-center">
+                        <div class="col-lg-12">
+                            <h5 class="text-uppercase text-secondary fw-bold small ls-2 mb-2">Strategic Career Planner
+                            </h5>
+                            <h1 class="display-5 fw-bold text-dark mb-3">Design Your Path</h1>
+                            <p class="lead text-muted mb-4" style="max-width: 600px;">
+                                Configure your constraints, rate your current skills, and generate a hyper-personalized
+                                execution roadmap.
+                            </p>
+
+                            <!-- Filter Toggle (Collapse) -->
+                            <button class="btn btn-primary fw-bold px-4 py-2 rounded-pill shadow-sm" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#configPanel">
+                                <i class="bi bi-sliders me-2"></i> Configure Roadmap
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- COLLAPSIBLE CONFIG PANEL -->
+                    <div class="collapse mt-4" id="configPanel">
+                        <div class="card card-body border-0 bg-white rounded-4 shadow-sm p-4">
+                            <form action="/planner" method="POST">
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small text-muted text-uppercase ls-1">1. Target
+                                            Role</label>
+                                        <select name="career" class="form-select border-0 bg-light fw-bold py-3"
+                                            required>
+                                            <option value="" disabled selected>Select Role...</option>
+                                            {% for category, items in categories.items() %}
+                                            <optgroup label="{{ category }}">
+                                                {% for c in items %}
+                                                <option value="{{ c }}" {% if selected_career==c %}selected{% endif %}>
+                                                    {{ c }}</option>
+                                                {% endfor %}
+                                            </optgroup>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small text-muted text-uppercase ls-1">2.
+                                            Constraints</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text border-0 bg-light fw-bold">Yrs</span>
+                                            <input type="number" name="time"
+                                                class="form-control border-0 bg-light fw-bold py-3" value="2" min="0.5"
+                                                step="0.5">
+                                            <span
+                                                class="input-group-text border-0 bg-light fw-bold ms-2 rounded-start">Budget</span>
+                                            <select name="finance" class="form-select border-0 bg-light fw-bold py-3">
+                                                <option value="Medium">Medium $</option>
+                                                <option value="High">High $</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <!-- Skill Ratings Button Trigger -->
+                                        <label class="form-label fw-bold small text-muted text-uppercase ls-1">3.
+                                            Current Skills</label>
+                                        <button type="button"
+                                            class="btn btn-outline-secondary w-100 fw-bold py-3 border-0 bg-light text-dark"
+                                            data-bs-toggle="modal" data-bs-target="#skillModal">
+                                            <i class="bi bi-star-fill text-warning me-2"></i> Rate Proficiency
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row mt-4">
+                                    <div class="col-12 text-end">
+                                        <button type="submit"
+                                            class="btn btn-primary fw-bold px-5 py-3 rounded-3 shadow-lg hover-scale">
+                                            GENERATE STRATEGY <i class="bi bi-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- SKILL MODAL -->
+                                <div class="modal fade" id="skillModal" tabindex="-1">
+                                    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title fw-bold">Rate Your Skills (0-10)</h5>
+                                                <button type="button" class="btn-close"
+                                                    data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body bg-light">
+                                                <div class="row g-2">
+                                                    {% for skill in all_skills %}
+                                                    <div class="col-md-6">
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center bg-white p-2 rounded shadow-sm">
+                                                            <small class="fw-bold text-dark text-truncate"
+                                                                style="max-width: 60%;" title="{{skill}}">{{ skill
+                                                                }}</small>
+                                                            <input type="number" name="skill_{{ skill }}"
+                                                                class="form-control form-control-sm text-center fw-bold border-0 bg-light"
+                                                                style="width: 60px;" min="0" max="10"
+                                                                value="{{ user_skills.get(skill, 0) }}">
+                                                        </div>
+                                                    </div>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-primary"
+                                                    data-bs-dismiss="modal">Done</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if result %}
+    <!-- 2. DASHBOARD METRICS -->
+    <div class="row g-4 mb-5">
+        <!-- Target Role & Salary -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 planner-stat-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="icon-square bg-primary-subtle text-primary rounded-3 p-3">
+                            <i class="bi bi-briefcase-fill fs-4"></i>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Top
+                            Choice</span>
+                    </div>
+                    <small class="text-secondary text-uppercase fw-bold ls-1">Target Role</small>
+                    <h3 class="fw-bold text-dark my-1">{{ result.career }}</h3>
+                    <div class="d-flex align-items-center mt-2">
+                        <span class="fw-bold text-dark me-3"><i class="bi bi-cash me-1 text-muted"></i> ${{
+                            '{:,}'.format(result.data.base_salary) }}</span>
+                        <span class="text-muted small"><i class="bi bi-clock me-1"></i> {{ result.data.years_to_entry }}
+                            yrs avg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feasibility Score -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 planner-stat-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div
+                            class="icon-square {{ 'bg-success-subtle text-success' if result.feasibility > 70 else 'bg-warning-subtle text-warning' }} rounded-3 p-3">
+                            <i class="bi bi-speedometer2 fs-4"></i>
+                        </div>
+                    </div>
+                    <small class="text-secondary text-uppercase fw-bold ls-1">Feasibility Score</small>
+                    <div class="d-flex align-items-baseline my-1">
+                        <h1
+                            class="display-4 fw-bold mb-0 me-2 {{ 'text-success' if result.feasibility > 70 else 'text-warning' }}">
+                            {{ result.feasibility }}%</h1>
+                        <small class="text-muted fw-bold">Match</small>
+                    </div>
+                    <div class="progress" style="height: 6px;">
+  <div
+    class="progress-bar"
+    role="progressbar"
+    [class.bg-success]="result.feasibility > 70"
+    [class.bg-warning]="result.feasibility <= 70"
+    [style.width.%]="result.feasibility">
+  </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Reasoning / AI Review -->
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 bg-light">
+                <div class="card-body p-4 position-relative overflow-hidden">
+                    <i class="bi bi-stars position-absolute top-0 end-0 text-white display-1 opacity-25"
+                        style="transform: translate(30%, -20%); color: #6610f2 !important;"></i>
+                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-chat-quote-fill me-2 text-primary"></i>AI
+                        Strategy Analysis</h6>
+                    <p class="small text-secondary mb-0 fst-italic lh-lg">
+                        "{{ result.reasoning|safe }}"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. DETAILED ROADMAP TAB INTERFACE -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="card-header bg-white border-bottom pt-4 px-4 pb-0">
+            <ul class="nav nav-tabs border-0" id="roadmapTabs" role="tablist">
+                <li class="nav-item me-3">
+                    <button
+                        class="nav-link active fw-bold text-uppercase py-3 border-0 border-bottom border-3 border-primary text-primary"
+                        data-bs-toggle="tab" data-bs-target="#ideal">
+                        <i class="bi bi-star-fill me-2"></i>Ideal Plan
+                    </button>
+                </li>
+                <li class="nav-item me-3">
+                    <button class="nav-link fw-bold text-uppercase py-3 border-0 text-muted" data-bs-toggle="tab"
+                        data-bs-target="#fast">
+                        <i class="bi bi-lightning-fill me-2"></i>Fast Track
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold text-uppercase py-3 border-0 text-muted" data-bs-toggle="tab"
+                        data-bs-target="#backup">
+                        <i class="bi bi-shield-check-fill me-2"></i>Core (MVP)
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card-body bg-light p-4">
+            <div class="tab-content">
+                <!-- IDEAL TRACK -->
+                <div class="tab-pane fade show active" id="ideal">
+                    {{ render_timeline(result.tracks['Ideal'], 'Ideal') }}
+                </div>
+                <!-- FAST TRACK -->
+                <div class="tab-pane fade" id="fast">
+                    <div class="alert alert-warning border-0 fw-bold mb-4 shadow-sm">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> High Intensity: Expect 30+ hrs/week.
+                    </div>
+                    {{ render_timeline(result.tracks['Fast_Track'], 'Fast') }}
+                </div>
+                <!-- BACKUP TRACK -->
+                <div class="tab-pane fade" id="backup">
+                    <div class="alert alert-success border-0 fw-bold mb-4 shadow-sm">
+                        <i class="bi bi-check-circle-fill me-2"></i> Backup Plan: Focuses only on essential skills.
+                    </div>
+                    {{ render_timeline(result.tracks['Core_Backup'], 'Backup') }}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    // Tab active state handler
+    document.querySelectorAll('.nav-link').forEach(tab => {
+        tab.addEventListener('click', function () {
+            document.querySelectorAll('.nav-link').forEach(t => {
+                t.classList.remove('border-primary', 'text-primary', 'border-bottom', 'border-3');
+                t.classList.add('text-muted');
+            });
+            this.classList.remove('text-muted');
+            this.classList.add('border-primary', 'text-primary', 'border-bottom', 'border-3');
+        });
+    });
+</script>
+
+{% endblock %}
