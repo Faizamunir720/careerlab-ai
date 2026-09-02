@@ -2,262 +2,204 @@
 
 {% block title %}Side Hustle Assistant | Professional Career Intelligence{% endblock %}
 
-{% block extra_css %}
+{% block head %}
 <style>
-    :root {
-        --glass-bg: rgba(255, 255, 255, 0.9);
-        --accent-blue: #0d6efd;
-        --accent-purple: #6f42c1;
-        --text-muted: #6c757d;
-    }
-
-    body {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        min-height: 100vh;
-    }
-
-    /* Hero Section */
-    .hero-glass {
-        background: var(--glass-bg);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        padding: 4rem 0 2rem;
-        margin-bottom: 2rem;
-    }
-
-    /* Layout */
     .sticky-panel {
         position: sticky;
-        top: 2rem;
-        max-height: calc(100vh - 4rem);
+        top: calc(var(--nav-h) + 1rem);
+        max-height: calc(100vh - var(--nav-h) - 2rem);
         overflow-y: auto;
     }
 
-    /* Skill Bank */
-    .skill-bank {
-        background: white;
-        border-radius: 1.5rem;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-        border: 1px solid rgba(0, 0, 0, 0.05);
+    .skill-bank, .filter-card {
+        background: var(--bg-white);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(10, 10, 11, 0.06);
     }
 
+    .filter-card { margin-top: 1.25rem; }
+
     .skill-bank-search {
-        border-radius: 1rem;
-        border: 1px solid #dee2e6;
-        padding: 0.75rem 1.25rem;
-        margin-bottom: 1.5rem;
-        font-size: 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(10, 10, 11, 0.1);
+        padding: 0.75rem 1.1rem;
+        margin-bottom: 1.25rem;
+        width: 100%;
+        font-weight: 500;
     }
 
     .skill-scroll {
         max-height: 350px;
-        /* Increased for better browsing */
         overflow-y: auto;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.6rem;
-        padding: 0.5rem;
-        border: 1px inset rgba(0, 0, 0, 0.02);
-        border-radius: 1rem;
+        gap: 0.55rem;
+        padding: 0.35rem;
     }
 
     .skill-badge {
         font-size: 0.8rem;
-        padding: 0.5rem 1rem;
-        border-radius: 2rem;
-        background: #f1f3f5;
+        padding: 0.45rem 0.9rem;
+        border-radius: var(--radius-pill);
+        background: var(--bg-light);
         border: 1px solid transparent;
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.2s, color 0.2s;
         user-select: none;
-        color: #495057;
-        font-weight: 500;
+        color: var(--text-muted);
+        font-weight: 600;
     }
 
     .skill-badge:hover {
-        background: #e9ecef;
         transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
     }
 
     .skill-badge.selected {
-        background: var(--accent-blue);
-        color: white;
-        border-color: var(--accent-blue);
-        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        background: linear-gradient(120deg, var(--blue), var(--cyan));
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(43, 108, 255, 0.3);
     }
 
     .skill-badge.suggested {
-        border: 1px dashed var(--accent-purple);
-        color: var(--accent-purple);
-        background: #f3f0ff;
-    }
-
-    /* Filters */
-    .filter-card {
-        background: white;
-        border-radius: 1.5rem;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-        margin-top: 2rem;
+        border: 1px dashed var(--cyan);
+        color: var(--blue);
+        background: rgba(0, 229, 255, 0.08);
     }
 
     .filter-group label {
         font-weight: 700;
-        font-size: 0.85rem;
-        color: #212529;
+        font-size: 0.75rem;
+        color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.05rem;
-        margin-bottom: 0.75rem;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.55rem;
         display: block;
     }
 
     .filter-select {
-        border-radius: 0.75rem;
-        padding: 0.75rem;
+        border-radius: var(--radius-sm);
+        padding: 0.7rem;
         font-size: 0.95rem;
-        border: 1px solid #dee2e6;
-        background-color: #f8f9fa;
-        cursor: pointer;
+        border: 1px solid rgba(10, 10, 11, 0.1);
+        width: 100%;
+        font-weight: 500;
+        background: #fafbfc;
     }
 
-    /* Result Cards */
     .hustle-card {
-        background: white;
-        border-radius: 1.5rem;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        background: #fff;
+        border-radius: var(--radius-lg);
         overflow: hidden;
+        border: 1px solid rgba(10, 10, 11, 0.06);
+        box-shadow: var(--shadow-soft);
         height: 100%;
+        transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+        position: relative;
     }
 
-    .hustle-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
-    }
+    .hustle-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
 
     .card-accent-strip {
-        height: 8px;
-        background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        height: 4px;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
     }
 
     .score-circle {
-        width: 56px;
-        height: 56px;
+        width: 52px;
+        height: 52px;
         border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: grid;
+        place-items: center;
         font-weight: 800;
-        font-size: 1rem;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        font-family: var(--font-display);
+        font-size: 0.85rem;
     }
 
-    .score-high {
-        background: #d1e7dd;
-        color: #0f5132;
-    }
-
-    .score-mid {
-        background: #fff3cd;
-        color: #856404;
-    }
-
-    .score-low {
-        background: #f8d7da;
-        color: #842029;
-    }
+    .score-high { background: rgba(61, 255, 154, 0.15); color: #0a7a45; }
+    .score-mid { background: rgba(0, 229, 255, 0.15); color: var(--blue); }
+    .score-low { background: rgba(255, 107, 44, 0.15); color: var(--orange); }
 
     .rationale-box {
-        background: #f1f8ff;
-        border-left: 5px solid var(--accent-blue);
+        background: var(--bg-light);
+        border-radius: var(--radius-md);
         padding: 1rem;
+        margin-bottom: 1rem;
         font-size: 0.9rem;
-        border-radius: 0.5rem;
-        margin: 1.25rem 0;
-        color: #2c3e50;
     }
 
     .insight-badge {
-        font-size: 0.75rem;
-        background: #e7f3ff;
-        color: #007bff;
-        padding: 0.25rem 0.6rem;
-        border-radius: 0.5rem;
-        margin-top: 0.5rem;
         display: inline-block;
+        font-size: 0.72rem;
+        padding: 0.25rem 0.55rem;
+        border-radius: var(--radius-pill);
+        background: rgba(43, 108, 255, 0.08);
+        color: var(--blue);
+        margin: 0.15rem;
     }
 
-    /* Empty State */
     .empty-state {
         text-align: center;
-        padding: 6rem 2rem;
-        background: white;
-        border-radius: 2rem;
-        border: 2px dashed #dee2e6;
+        padding: 4rem 1.5rem;
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1px dashed rgba(10, 10, 11, 0.12);
     }
 
-    /* Responsive */
-    @media (max-width: 991.98px) {
-        .sticky-panel {
-            position: static;
-            max-height: none;
-        }
+    .side-hero {
+        padding: 3rem 0 1.5rem;
+        text-align: center;
+    }
+
+    .side-hero h1 {
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        margin-bottom: 0.6rem;
+    }
+
+    .side-hero p {
+        color: var(--text-muted);
+        max-width: 520px;
+        margin: 0 auto;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="hero-glass text-center">
-    <div class="container">
-        <h1 class="display-3 fw-bolder mb-3">Your <span class="text-primary">Skills</span>, Monetized.</h1>
-        <p class="lead text-muted mx-auto mb-4" style="max-width: 700px;">
-            Don't let your talents gather dust. Our logical matching engine connects your specific background
-            to verified income streams. <strong>Browse the Skill Bank to begin.</strong>
-        </p>
+<div class="page-shell">
+    <div class="side-hero">
+        <h1>Side Hustle Matcher</h1>
+        <p>Semantic skill matching against budget, lifestyle, and goal — powered by a Prolog-style taxonomy.</p>
     </div>
-</div>
 
-<div class="container pb-5">
-    <div class="row g-5">
-        <!-- Control Center -->
+    <div class="row g-4">
         <div class="col-lg-4">
             <div class="sticky-panel">
-                <!-- Skill Bank Section -->
                 <div class="skill-bank">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="fw-bold m-0"><i class="bi bi-bank2 me-2 text-primary"></i>Skill Bank</h4>
+                        <h4 class="fw-bold m-0">Skill Bank</h4>
                         <span id="selectedCount" class="badge bg-primary rounded-pill">0</span>
                     </div>
-                    <p class="small text-muted mb-3">Browse and select skills you possess. Our AI understands related
-                        abilities automatically.</p>
-
+                    <p class="small text-muted mb-3">Select skills you have. Related abilities are inferred automatically.</p>
                     <div class="position-relative">
                         <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
-                        <input type="text" id="skillSearch" class="form-control skill-bank-search ps-5"
-                            placeholder="Search 100+ skills...">
+                        <input type="text" id="skillSearch" class="form-control skill-bank-search ps-5" placeholder="Search skills...">
                     </div>
-
-                    <div class="skill-scroll" id="skillBank">
-                        <!-- Loaded dynamically -->
-                    </div>
+                    <div class="skill-scroll" id="skillBank"></div>
                 </div>
 
-                <!-- Strategic Filters -->
                 <div class="filter-card">
-                    <h5 class="fw-bold mb-4 text-primary">Strategic Profile</h5>
-
+                    <h5 class="fw-bold mb-4">Strategic Profile</h5>
                     <div class="filter-group mb-4">
                         <label>Investment Capital</label>
                         <select id="budget" class="form-select filter-select">
                             <option value="free" selected>None / Skill Only ($0)</option>
-                            <option value="low">Minimal (< $100)</option>
-                            <option value="mid">Bootstrap (< $500)</option>
+                            <option value="low">Minimal (&lt; $100)</option>
+                            <option value="mid">Bootstrap (&lt; $500)</option>
                             <option value="high">Investment ($500+)</option>
                         </select>
                     </div>
-
                     <div class="filter-group mb-4">
                         <label>Weekly Commitment</label>
                         <select id="lifestyle" class="form-select filter-select">
@@ -267,7 +209,6 @@
                             <option value="passive">Passive Setup (One-time)</option>
                         </select>
                     </div>
-
                     <div class="filter-group mb-4">
                         <label>Primary Incentive</label>
                         <select id="goal" class="form-select filter-select">
@@ -277,44 +218,34 @@
                             <option value="portfolio_builder">Market Credibility</option>
                         </select>
                     </div>
-
-                    <button id="findBtn" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-lg mb-2">
-                        Analyze My Opportunities
-                    </button>
-                    <button id="resetBtn" class="btn btn-outline-secondary btn-sm w-100 border-0">Reset Logic
-                        Path</button>
+                    <button id="findBtn" class="btn-pill w-100 mb-2">Analyze opportunities <i class="bi bi-arrow-up-right"></i></button>
+                    <button id="resetBtn" class="btn btn-outline-secondary btn-sm w-100 border-0">Reset</button>
                 </div>
             </div>
         </div>
 
-        <!-- Insights & Results -->
         <div class="col-lg-8">
-            <div id="loading" class="text-center d-none" style="padding: 10rem 0;">
+            <div id="loading" class="text-center d-none" style="padding: 6rem 0;">
                 <div class="spinner-grow text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
-                <h4 class="fw-bold">Running Logical Simulations</h4>
-                <p class="text-muted">Extracting match pathways from your skill profile...</p>
+                <h4 class="fw-bold">Running match logic</h4>
+                <p class="text-muted">Scoring hustles against your skill profile...</p>
             </div>
 
             <div id="resultsWrapper">
-                <!-- Smart Suggestions Area -->
                 <div id="suggestionBox" class="mb-4 d-none">
-                    <div class="bg-white p-4 rounded-4 shadow-sm border border-primary-subtle">
-                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-lightbulb-fill me-2"></i>Logical
-                            Extensions</h6>
-                        <p class="small text-muted mb-3">Based on your selections, you likely also have these related
-                            skills:</p>
+                    <div class="bg-white p-4 rounded-4 shadow-sm border">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-lightbulb-fill me-2"></i>Related skills</h6>
+                        <p class="small text-muted mb-3">You may also have these:</p>
                         <div id="suggestionGrid" class="d-flex flex-wrap gap-2"></div>
                     </div>
                 </div>
 
                 <div class="row g-4" id="hustleGrid">
-                    <!-- Default State -->
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="bi bi-person-lines-fill display-2 mb-4 text-primary opacity-25"></i>
-                            <h3 class="fw-bold">Ready to Analyze</h3>
-                            <p class="text-muted mb-0">Select your core strengths from the <strong>Skill Bank</strong>
-                                to see personalized matches.</p>
+                            <h3 class="fw-bold">Ready to analyze</h3>
+                            <p class="text-muted mb-0">Select skills from the bank to see personalized matches.</p>
                         </div>
                     </div>
                 </div>
@@ -324,6 +255,7 @@
 </div>
 
 <script>
+
     let masterSkillList = [];
     let activeSkills = new Set();
 
@@ -335,7 +267,8 @@
     async function loadSkills() {
         try {
             const r = await fetch('/api/side-hustle/skills');
-            masterSkillList = await r.json();
+            const data = await r.json();
+            masterSkillList = data.skills || data;
             renderBank();
         } catch (e) { console.error("Skill load failed", e); }
     }
@@ -517,4 +450,5 @@
         `;
     }
 </script>
+
 {% endblock %}

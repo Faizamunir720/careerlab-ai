@@ -190,3 +190,23 @@ def get_engine():
 
 def get_side_hustle_recommendations(user_skills, budget="free", lifestyle="one_hour_daily", goal="quick_cash"):
     return get_engine().get_recommendations(user_skills, budget, lifestyle, goal)
+
+def analyze_specific_hustle(hustle_id, user_skills, available_hours=10, risk_tolerance="medium"):
+    """Public API used by /api/side-hustle/analyze/<id>."""
+    lifestyle = "one_hour_daily"
+    if available_hours >= 20:
+        lifestyle = "weekend_warrior"
+    elif available_hours <= 3:
+        lifestyle = "passive"
+
+    result = get_engine().analyze_hustle(
+        hustle_id=hustle_id,
+        user_skills=user_skills or [],
+        user_budget="free",
+        user_lifestyle=lifestyle,
+        user_goal="quick_cash",
+    )
+    if isinstance(result, dict):
+        result["risk_tolerance"] = risk_tolerance
+        result["available_hours"] = available_hours
+    return result

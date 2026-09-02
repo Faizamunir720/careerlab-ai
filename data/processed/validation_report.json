@@ -1,0 +1,15 @@
+{
+  "issues": [],
+  "summary": {
+    "skills": 302,
+    "occupations": 25,
+    "occupation_skills": 160,
+    "skill_relations": 55,
+    "labor_snapshots": 0,
+    "legacy_career_mappings": 25,
+    "legacy_skill_mappings": 322,
+    "unmapped_legacy_skills": 0,
+    "low_confidence_mappings": 172
+  },
+  "valid": true
+}

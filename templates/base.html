@@ -4,99 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAREERLAB.AI | Professional Career Intelligence</title>
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Bootstrap 5 -->
+    <title>{% block title %}CAREERLAB.AI | Engineer Your Career{% endblock %}</title>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    {% block head %}{% endblock %}
 </head>
 
 <body>
-
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="/">
-                <i class="bi bi-layers-fill me-2"></i>CAREERLAB.AI
+    <nav class="cl-nav" id="clNav" aria-label="Primary">
+        <div class="cl-nav__inner">
+            <a class="cl-brand" href="/">
+                <span class="cl-brand__mark" aria-hidden="true"></span>
+                CAREERLAB.AI
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/recommend' else '' }}"
-                            href="/recommend">Discover</a></li>
-                    <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/planner' else '' }}"
-                            href="/planner">Planner</a></li>
-                    <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/compare' else '' }}"
-                            href="/compare">Compare</a></li>
-                    <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/simulator' else '' }}"
-                            href="/simulator">Disruption</a></li>
-                    <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/pivot' else '' }}"
-                            href="/pivot">Pivot</a></li>
-                     <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/side-hustle' else '' }}"
-                            href="/side_hustle">Find Side Hustles</a></li>
-                    <li class="nav-item"><a
-                            class="nav-link {{ 'active text-primary fw-bold' if request.path == '/about' else '' }}"
-                            href="/about">About Us</a></li>
-                </ul>
-                <div class="ms-3">
-                    <a href="/contact" class="btn btn-sm btn-primary px-3">Contact Support</a>
-                </div>
+
+            <ul class="cl-nav__links" id="navLinks">
+                <li><a class="{{ 'is-active' if request.path == '/recommend' else '' }}" href="/recommend">Discover</a></li>
+                <li><a class="{{ 'is-active' if request.path == '/planner' else '' }}" href="/planner">Planner</a></li>
+                <li><a class="{{ 'is-active' if request.path == '/compare' else '' }}" href="/compare">Compare</a></li>
+                <li><a class="{{ 'is-active' if request.path == '/simulator' else '' }}" href="/simulator">Disruption</a></li>
+                <li><a class="{{ 'is-active' if request.path == '/pivot' else '' }}" href="/pivot">Pivot</a></li>
+                <li><a class="{{ 'is-active' if request.path == '/side_hustle' else '' }}" href="/side_hustle">Side Hustles</a></li>
+                <li><a class="{{ 'is-active' if request.path == '/about' else '' }}" href="/about">About</a></li>
+            </ul>
+
+            <div class="cl-nav__cta-wrap">
+                <a href="/recommend" class="btn-pill">Start free <i class="bi bi-arrow-up-right"></i></a>
+                <button class="cl-nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid p-0">
+    <main>
         {% block content %}{% endblock %}
-    </div>
+    </main>
 
-    <footer class="bg-white border-top py-5 mt-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <h5 class="fw-bold fs-5 mb-3">CAREERLAB.AI</h5>
-                    <p class="text-muted small">
-                        Engineering your career path with mathematical precision.
-                        Powered by Prolog, Constraint Satisfaction, and Evolutionary Algorithms.
-                    </p>
-                </div>
-                <div class="col-md-2 mb-4">
-                    <h6 class="fw-bold mb-3 text-uppercase fs-7">Product</h6>
-                    <ul class="list-unstyled small">
-                        <li class="mb-2"><a href="/recommend" class="text-decoration-none text-muted">Discovery
-                                Engine</a></li>
-                        <li class="mb-2"><a href="/planner" class="text-decoration-none text-muted">Career Planner</a>
-                        </li>
-                        <li class="mb-2"><a href="/simulator" class="text-decoration-none text-muted">Disruption Sim</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-md-2 mb-4">
-                    <h6 class="fw-bold mb-3 text-uppercase fs-7">Company</h6>
-                    <ul class="list-unstyled small">
-                        <li class="mb-2"><a href="/about" class="text-decoration-none text-muted">About Us</a></li>
-                        <li class="mb-2"><a href="/contact" class="text-decoration-none text-muted">Contact</a></li>
-                    </ul>
-                </div>
+    <footer class="cl-footer">
+        <div class="cl-footer__orb" aria-hidden="true"></div>
+        <div class="cl-footer__ring" aria-hidden="true"></div>
+        <div class="cl-footer__inner">
+            <div>
+                <h5>CAREERLAB.AI</h5>
+                <p>Constraint-aware career planning — skill gaps sequenced into roadmaps with Prolog rules, CSP scheduling, and genetic path variants.</p>
             </div>
-            <div class="text-center text-muted small mt-4">
-                © 2025 CAREERLAB-AI. All rights reserved.
+            <div>
+                <h6>Product</h6>
+                <ul>
+                    <li><a href="/recommend">Discovery Engine</a></li>
+                    <li><a href="/planner">Career Planner</a></li>
+                    <li><a href="/simulator">Disruption Sim</a></li>
+                    <li><a href="/side_hustle">Side Hustles</a></li>
+                </ul>
             </div>
+            <div>
+                <h6>Explore</h6>
+                <ul>
+                    <li><a href="/compare">Compare Roles</a></li>
+                    <li><a href="/pivot">Pivot Finder</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6>Contact</h6>
+                <ul>
+                    <li><a href="/contact">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="cl-footer__bottom">
+            <span>© 2026 CAREERLAB.AI</span>
+            <span>Engineered paths · not guesswork</span>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/scroll-reveal.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
 </body>
 
 </html>

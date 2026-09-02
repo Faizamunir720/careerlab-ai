@@ -1197,3 +1197,22 @@ def get_skill_detail(skill_name):
         "course": "Official Documentation",
         "project": f"Build a prototype using {skill_name}"
     })
+
+
+def hydrate_from_data_layer() -> bool:
+    """Load canonical DB into module-level legacy structures for existing engines."""
+    try:
+        from data_layer.legacy_adapter import (
+            database_is_seeded,
+            get_career_database,
+            get_skill_details,
+        )
+
+        if not database_is_seeded():
+            return False
+        global CAREER_DATABASE, SKILL_DETAILS
+        CAREER_DATABASE = get_career_database()
+        SKILL_DETAILS = get_skill_details()
+        return True
+    except Exception:
+        return False

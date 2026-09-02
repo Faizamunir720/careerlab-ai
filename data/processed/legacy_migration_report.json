@@ -1,0 +1,1055 @@
+{
+  "mapped_skills": [
+    "AI Fundamentals",
+    "API Integration",
+    "Accounting",
+    "Adobe Creative Suite",
+    "Agile",
+    "Animation",
+    "Blockchain Basics",
+    "Branding",
+    "Business Basics",
+    "C++",
+    "CAD Design",
+    "CI/CD",
+    "CRM Tools",
+    "Calculus",
+    "Cloud Platforms (AWS/GCP)",
+    "Communication",
+    "Computer Science Basics",
+    "Computer Vision",
+    "Content Strategy",
+    "Control Theory",
+    "Copywriting",
+    "Core Data",
+    "Corporate Law Basics",
+    "Cost Management",
+    "Creative Writing",
+    "Cryptography Basics",
+    "Data Analysis",
+    "Data Analytics",
+    "Data Pipelines",
+    "Data Visualization",
+    "Data Warehousing",
+    "Deep Learning",
+    "Design Basics",
+    "DevOps Basics",
+    "Distributed Systems",
+    "Docker",
+    "ETL Pipelines",
+    "Ethical Hacking",
+    "Excel/Sheets",
+    "Experiment Design",
+    "Figma/Sketch",
+    "Financial Modeling",
+    "Generative AI Basics",
+    "Git",
+    "HTML/CSS",
+    "HTML/CSS Basics",
+    "Human Interface Guidelines",
+    "Incident Response",
+    "Interaction Design",
+    "Java/Go",
+    "JavaScript",
+    "Kubernetes",
+    "LLM Architecture",
+    "Layout Design",
+    "Lead Generation",
+    "Linear Algebra",
+    "Linux",
+    "Logic & Reasoning",
+    "MATLAB",
+    "MLOps",
+    "Machine Learning",
+    "Manufacturing Processes",
+    "Materials Science",
+    "Math Basics",
+    "NLP",
+    "Negotiation",
+    "Networking",
+    "Node.js/Python",
+    "Paper Writing",
+    "Performance Optimization",
+    "Physics",
+    "Presentation",
+    "Prioritization",
+    "Probability & Stats",
+    "Process Modelling",
+    "Product Knowledge",
+    "Product Strategy",
+    "Programming Basics",
+    "Project Management",
+    "Project Management Basics",
+    "Prompt Engineering",
+    "Prototyping",
+    "PyTorch/TensorFlow",
+    "Python",
+    "Python/Go",
+    "Python/Scripting",
+    "R",
+    "REST APIs",
+    "ROS (Robot Operating System)",
+    "React/Vue",
+    "Report Writing",
+    "Requirements Gathering",
+    "Research Methodology",
+    "Responsiveness",
+    "Risk Analysis",
+    "Risk Management",
+    "SEO/SEM",
+    "SIEM Tools",
+    "SQL",
+    "Scala/Java",
+    "Scikit-Learn",
+    "Scripting",
+    "Scrum/Kanban",
+    "Security Best Practices",
+    "Smart Contracts",
+    "Social Media Algorithms",
+    "Software Architecture Basics",
+    "Solidity/Rust",
+    "Spark/Hadoop",
+    "Stakeholder Mgmt",
+    "Statistics",
+    "Swift",
+    "SwiftUI/UIKit",
+    "System Design",
+    "Technical Writing",
+    "Terraform",
+    "Testing",
+    "Thermodynamics",
+    "TypeScript",
+    "Typography",
+    "UX Basics",
+    "UX/UI Principles",
+    "User Research",
+    "Valuation",
+    "Visual Design",
+    "Web Basics",
+    "Web Performance",
+    "Web Security",
+    "Web3.js",
+    "Xcode",
+    "animation",
+    "branding",
+    "communication",
+    "content_strategy",
+    "copywriting",
+    "data_analysis",
+    "data_visualization",
+    "design_basics",
+    "git",
+    "javascript",
+    "layout_design",
+    "negotiation",
+    "networking",
+    "product_knowledge",
+    "project_management",
+    "python",
+    "sql",
+    "statistics",
+    "technical_writing",
+    "typescript"
+  ],
+  "unmapped_skills": [],
+  "duplicate_skills": [],
+  "mapped_careers": [
+    "AI Research Scientist",
+    "Machine Learning Engineer",
+    "Data Scientist",
+    "Data Engineer",
+    "AI Product Manager",
+    "Prompt Engineer",
+    "Backend Developer",
+    "Frontend Developer",
+    "Full Stack Developer",
+    "iOS Developer",
+    "DevOps Engineer",
+    "Cybersecurity Analyst",
+    "Penetration Tester",
+    "Cloud Architect",
+    "Product Manager",
+    "Technical Program Manager",
+    "Business Analyst",
+    "Product Designer (UI/UX)",
+    "Blockchain Developer",
+    "Robotics Software Engineer",
+    "Digital Marketer",
+    "Sales Representative",
+    "Investment Banker",
+    "Mechanical Engineer",
+    "Graphic Designer"
+  ],
+  "unmapped_careers": [],
+  "ambiguous_mappings": [
+    {
+      "skill": "3d_modelling",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "acting",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ads_management",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ahrefs",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "airtable",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "analytics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "animal_care",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "api_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "apis",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ats_optimization",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "attention_to_detail",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "audacity",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "audio_recording",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "automation",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "basic_coding",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "batch_processing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "beehiiv",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "bilingual_fluency",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "blender",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "budgeting_software",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "bug_tracking",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "canva",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "capcut",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "career_coaching",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "cat_tools",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ceramic_coating",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "chat_gpt",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "clarity",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "clear_speech",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "client_management",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "clothing_repair",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "color_correction",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "color_grading",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "color_theory",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "compliance",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "composition",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "conflict_resolution",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "consistency",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "constructive_feedback",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "consulting",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "critical_thinking",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "css",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "cultural_nuance",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "curation",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "curiosity",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "curriculum_design",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "customer_service",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "customer_support",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "cybersecurity_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "database_management",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "decluttering",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "digital_painting",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "discord_bots",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "documentation_tools",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "dog_training",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "drone_operation",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ebay_seo",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "editing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "electrical_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "email_marketing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "engagement_strategy",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ethical_mindset",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "etsy_seo",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "event_planning",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "excel",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "figma",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "financial_literacy",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "first_aid",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "foreign_language",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "github",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "graphic_design",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "growth_hacking",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "guest_outreach",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "gumroad",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "hard_work",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "honesty",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "hotjar",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "html",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "illustration",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "illustrator",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "interior_styling",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "iot_security",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "iterative_testing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "jira",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "keyword_metadata",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "keyword_research",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "lightroom",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "linux_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "local_knowledge",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "logic",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "make",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "markdown",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "market_knowledge",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "market_research",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "marketing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "marketing_psychology",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "midjourney",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "moderation",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "motion_graphics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "motion_graphics_slides",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "multi_language",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "narration",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "niche_research",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "node_js",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "notion",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "organization",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "paint_correction",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "patience",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "penetration_testing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "pet_first_aid",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "photography",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "photoshop",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "pixel_art",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "powerpoint_google_slides",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "premiere_pro",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "problem_solving",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "process_mapping",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "product_photography",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "psychology",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "public_speaking",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "python_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "quickbooks",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "react",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "reading",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "recruiting_knowledge",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "reliability",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "research",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "restoration",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "scheduling",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "sculpting",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "security_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "semrush",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "seo",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "server_hosting",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "shipping_logistics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "social_media_analytics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "social_media_marketing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "social_media_platforms",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "social_media_trends",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "sound_design",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "sound_editing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "spatial_awareness",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "specialized_vocabulary",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "speed",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "stamina",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "storytelling",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "subject_expertise",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "substack",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "summarization",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "system_thinking",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "tableau",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "tax_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "tax_prep_basics",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "teaching",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "tech_savvy",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "technical_seo",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "texturing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "thread_writing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "transcription",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "trustworthiness",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ui_design",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "unity",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "unreal_engine",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "ux_design",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "video_editing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "videography",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "wireshark",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "writing",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "written_communication",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "xero",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "zapier",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    },
+    {
+      "skill": "zoom",
+      "method": "side_hustle_atom",
+      "confidence": 0.7
+    }
+  ],
+  "counts": {
+    "skills": 302,
+    "occupations": 25,
+    "occupation_skills": 160,
+    "skill_relations": 55,
+    "labor_snapshots": 0,
+    "legacy_career_mappings": 25,
+    "legacy_skill_mappings": 322
+  }
+}

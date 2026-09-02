@@ -1,14 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center text-center mb-5">
-        <div class="col-lg-8">
-            <h5 class="text-uppercase text-secondary fw-bold small ls-2 mb-2">Smart Pivot Simulator</h5>
-            <h1 class="display-5 fw-bold text-dark mb-3">Career Transition Intelligence</h1>
-            <p class="text-secondary lead">Maximize your career capital. We identify parallel tracks where your existing
-                skills give you a head start.</p>
-        </div>
+<div class="page-shell">
+    <div class="page-hero">
+        <h1>Career Pivot</h1>
+        <p>Find parallel tracks that reuse your skills — scored for overlap and verified with Prolog rules.</p>
     </div>
 
     <div class="row">
@@ -119,7 +115,7 @@
             {% else %}
             <div class="text-center py-5 bg-white border rounded-4 shadow-sm mt-4">
                 <div class="mb-3">
-                    <i class="bi bi-shuffle display-3" style="color: var(--primary-blue); opacity: 0.25;"></i>
+                    <i class="bi bi-shuffle display-3" style="color: var(--blue); opacity: 0.25;"></i>
                 </div>
                 <h4 class="fw-bold text-muted">Awaiting Configuration</h4>
                 <p class="text-secondary mb-0">Select your current career to simulate high-efficiency pivot options.</p>

@@ -1,0 +1,98 @@
+/* CAREERLAB — scroll reveal + nav polish (Flask / Jinja) */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal][data-reveal-settle] {
+  transform: translateY(20px) scale(0.95);
+}
+
+[data-reveal][data-reveal-settle].is-visible {
+  transform: translateY(0) scale(1);
+}
+
+/* Hero load stagger (page-load, not scroll) */
+.hero-load {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-load--settle {
+  transform: translateY(20px) scale(0.95);
+  animation-name: heroFadeSettle;
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeSettle {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Sticky nav scroll state */
+.cl-nav {
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cl-nav.is-scrolled {
+  background-color: rgba(250, 250, 250, 0.92);
+  border-bottom-color: rgba(10, 10, 10, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.cl-nav__links a {
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.cl-nav__links a:hover {
+  color: #0a0a0a;
+  opacity: 1;
+}
+
+.work-card-lift {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-card-lift:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .hero-load,
+  .hero-load--settle {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cl-nav,
+  .work-card-lift {
+    transition: none !important;
+  }
+}

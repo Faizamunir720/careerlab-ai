@@ -1,5 +1,5 @@
-
 flask
 pyswip
 python-constraint
 deap
+sqlalchemy>=2.0
